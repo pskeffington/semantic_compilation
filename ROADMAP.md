@@ -16,3 +16,5 @@
 Active pass M00-P02: recover missing imports, schemas, lockfiles, fixtures and tests; reconcile supplemental implementations. Claude may develop isolated semantic-core candidates and mathematical tests concurrently, but integration requires M01 acceptance. Maintainer owns acceptance. Independent security and verification review remain separate. See GATES.md and DEVELOPMENT.md.
 
 M00-P02 batch: recover compiler codegen, optimization, inherited structural verification helpers, graph/schema tests and locked build configuration. Remaining: config paths and model profiles, referenced schemas/fixtures, import closure, clean build and regression execution. Inherited verification helpers are P01 structural checks, not independent P03 release authority.
+
+M00-P02 configuration batch: recover root locator and model profile data; adapt package identity and preserve legacy root override. Remaining: referenced schemas, fixtures, regression tests, import closure and clean build. Runtime qualification pending.

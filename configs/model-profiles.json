@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "classification_values": ["supported", "unsupported", "unverified", "temporarily_unavailable"],
+  "evidence_date": "2026-12-20",
+  "profiles": {
+    "claude": {
+      "display_name": "Anthropic Claude (Messages API)",
+      "prompt_format": "xml_tagged",
+      "system_channel": "system",
+      "context_window_tokens": null,
+      "capabilities": {
+        "system_prompt": "supported",
+        "structured_output": "supported",
+        "strict_tool_schema": "supported",
+        "tool_calling": "supported",
+        "token_counting_endpoint": "supported",
+        "prompt_caching": "supported",
+        "vision": "supported",
+        "context_window_known": "unverified"
+      },
+      "notes": "Structured output via output_config.format and strict tools per vendor documentation. OpenAI SDK compatibility layer ignores strict; re-validate locally. Subscription access does not imply API access."
+    },
+    "gpt": {
+      "display_name": "OpenAI GPT (Responses API)",
+      "prompt_format": "markdown_sections",
+      "system_channel": "developer",
+      "context_window_tokens": null,
+      "capabilities": {
+        "system_prompt": "supported",
+        "structured_output": "supported",
+        "strict_tool_schema": "supported",
+        "tool_calling": "supported",
+        "token_counting_endpoint": "unverified",
+        "prompt_caching": "supported",
+        "vision": "supported",
+        "context_window_known": "unverified"
+      },
+      "notes": "Responses API may fall back to non-strict tools when the schema is incompatible; always re-validate locally."
+    },
+    "gemini": {
+      "display_name": "Google Gemini (generateContent)",
+      "prompt_format": "markdown_sections",
+      "system_channel": "systemInstruction",
+      "context_window_tokens": null,
+      "capabilities": {
+        "system_prompt": "supported",
+        "structured_output": "supported",
+        "strict_tool_schema": "unverified",
+        "tool_calling": "supported",
+        "token_counting_endpoint": "supported",
+        "prompt_caching": "supported",
+        "vision": "supported",
+        "context_window_known": "unverified"
+      },
+      "notes": "responseJsonSchema vs response_format differs between AI Studio and Vertex surfaces; pin by API surface."
+    },
+    "qwen": {
+      "display_name": "Qwen via self-hosted OpenAI-compatible server (vLLM)",
+      "prompt_format": "markdown_sections",
+      "system_channel": "system",
+      "context_window_tokens": null,
+      "capabilities": {
+        "system_prompt": "supported",
+        "structured_output": "unverified",
+        "strict_tool_schema": "unverified",
+        "tool_calling": "unverified",
+        "token_counting_endpoint": "unverified",
+        "prompt_caching": "unverified",
+        "vision": "unverified",
+        "context_window_known": "unverified"
+      },
+      "notes": "vLLM structured_outputs and tool parsers depend on server flags and version; treat as unverified until probed against the deployed Qwen GPU Control Plane."
+    },
+    "deepseek": {
+      "display_name": "DeepSeek (OpenAI-compatible Chat Completions)",
+      "prompt_format": "markdown_sections",
+      "system_channel": "system",
+      "context_window_tokens": null,
+      "capabilities": {
+        "system_prompt": "supported",
+        "structured_output": "unsupported",
+        "strict_tool_schema": "unverified",
+        "tool_calling": "supported",
+        "token_counting_endpoint": "unsupported",
+        "prompt_caching": "supported",
+        "vision": "unverified",
+        "context_window_known": "unverified"
+      },
+      "notes": "JSON mode only (no schema enforcement); strict tools are a beta on a separate base URL. Token usage is measured only after a call."
+    },
+    "local_generic": {
+      "display_name": "Generic local inference",
+      "prompt_format": "markdown_sections",
+      "system_channel": "system",
+      "context_window_tokens": null,
+      "capabilities": {
+        "system_prompt": "unverified",
+        "structured_output": "unverified",
+        "strict_tool_schema": "unsupported",
+        "tool_calling": "unverified",
+        "token_counting_endpoint": "unverified",
+        "prompt_caching": "unverified",
+        "vision": "unverified",
+        "context_window_known": "unverified"
+      },
+      "notes": "Conservative profile: schemas embedded in the prompt and validated after the call."
+    },
+    "openai_compatible": {
+      "display_name": "OpenAI-compatible endpoint (vLLM, llama.cpp, Ollama, LM Studio)",
+      "prompt_format": "markdown_sections",
+      "system_channel": "system",
+      "context_window_tokens": null,
+      "capabilities": {
+        "system_prompt": "supported",
+        "structured_output": "unverified",
+        "strict_tool_schema": "unverified",
+        "tool_calling": "unverified",
+        "token_counting_endpoint": "unverified",
+        "prompt_caching": "unverified",
+        "vision": "unverified",
+        "context_window_known": "unverified"
+      },
+      "notes": "Some servers silently drop JSON Schema keywords; output must be re-validated locally."
+    }
+  }
+}

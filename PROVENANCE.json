@@ -128,6 +128,19 @@
       "path": "tsconfig.json",
       "blob": "33e40694b0ea6172991d7477d6c58131a915c9607214ce4b325d5bc56ae9847c",
       "destination": "tsconfig.json"
+    },
+    {
+      "path": "src/config/paths.ts",
+      "blob": "26fd23aa5b759130c5eadbf0e1a373d337416eb96965767eb7cd9439b4695224",
+      "destination": "src/config/paths.ts",
+      "source_ref": "main",
+      "adaptation": "Package root renamed; new environment variable with legacy fallback"
+    },
+    {
+      "path": "configs/model-profiles.json",
+      "blob": "ba034f6065761d0958edd02d7bc30bf0b8b4169058af9d939595ce8dc76edfd7",
+      "destination": "configs/model-profiles.json",
+      "source_ref": "main"
     }
   ],
   "held": [],
