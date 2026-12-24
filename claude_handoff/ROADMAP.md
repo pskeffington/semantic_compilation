@@ -1,0 +1,16 @@
+# P01 construction roadmap
+
+2026-12-24. Partial source recovery; publication authorized for programmatic work excluding secrets and secure data.
+
+| Gate | Deliverable | Dependency | Status |
+|---|---|---|---|
+| M00 | Source recovery, provenance, license and dependency inventory | None | IN PROGRESS |
+| M01 | Reproducible compiler baseline and inherited regressions | M00 | NOT STARTED |
+| M02 | Typed semantic IR, DAG and canonical package | M01 | NOT STARTED |
+| M03 | Context preservation and bounded compaction | M02 | NOT STARTED |
+| M04 | Formal semantics, counterexamples and independent oracle | M02, M03 | NOT STARTED |
+| M05 | Versioned P02/P03 interfaces | M04 | NOT STARTED |
+| M06 | Native macOS ARM64 and Linux qualification | M05 | NOT STARTED |
+| M07 | Research release | M06 | NOT STARTED |
+
+Active pass M00-P02: recover missing imports, schemas, lockfiles, fixtures and tests; reconcile supplemental implementations. Claude may develop isolated semantic-core candidates and mathematical tests concurrently, but integration requires M01 acceptance. Maintainer owns acceptance. Independent security and verification review remain separate. See GATES.md and DEVELOPMENT.md.
