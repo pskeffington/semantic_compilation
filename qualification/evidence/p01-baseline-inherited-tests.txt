@@ -1,0 +1,25 @@
+✔ all 1024 ordered five-node DAGs match independent edge deletion searches (59.447604ms)
+✔ edge identity handles embedded separators and rejects invalid DAGs (0.665245ms)
+✔ a report retains both inputs when one producer consumes the other (2.904074ms)
+✖ query creation requires nonempty text and rejects unknown fields (3.574598ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.362146
+
+✖ failing tests:
+
+test at dist/tests/schema.test.js:4:1
+✖ query creation requires nonempty text and rejects unknown fields (3.574598ms)
+  Error: unknown schema https://aqc.local/schemas/query-create-request.schema.json
+      at SchemaRegistry.validate (file:///home/claude/work/baseline/dist/src/schema/validator.js:110:19)
+      at TestContext.<anonymous> (file:///home/claude/work/baseline/dist/tests/schema.test.js:7:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+tests exit=1

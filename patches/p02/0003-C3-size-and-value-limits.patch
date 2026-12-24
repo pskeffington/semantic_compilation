@@ -1,0 +1,44 @@
+diff -ruN -x __pycache__ a/src/adaptive_harness/canonical.py b/src/adaptive_harness/canonical.py
+--- a/src/adaptive_harness/canonical.py	2026-12-24 07:37:11.972291606 +0000
++++ b/src/adaptive_harness/canonical.py	2026-12-24 07:37:11.978463023 +0000
+@@ -5,6 +5,8 @@
+ from json.encoder import encode_basestring
+ 
+ MAX_SAFE_INTEGER = 2**53 - 1
++MAX_DOCUMENT_BYTES = 1048576
++MAX_VALUE_COUNT = 250000
+ FORBIDDEN_MEMBER_NAMES = frozenset({"__proto__", "constructor", "prototype"})
+ 
+ 
+@@ -123,12 +125,31 @@
+         raise ValueError("integer outside the IEEE-754 safe range")
+ 
+ 
++def _count_values(value):
++    count = 0
++    stack = [value]
++    while stack:
++        item = stack.pop()
++        count += 1
++        if isinstance(item, dict):
++            stack.extend(item.values())
++        elif isinstance(item, list):
++            stack.extend(item)
++    return count
++
++
+ def parse_strict(text, max_depth: int = 64):
+     if isinstance(text, bytes):
++        if len(text) > MAX_DOCUMENT_BYTES:
++            raise ValueError("document exceeds the size limit")
+         text = text.decode("utf-8")
++    elif len(text.encode("utf-8")) > MAX_DOCUMENT_BYTES:
++        raise ValueError("document exceeds the size limit")
+     try:
+         value = json.loads(text, parse_constant=_reject_constant, object_pairs_hook=_unique_pairs, parse_float=_parse_bounded_float)
+         _check(value, max_depth)
+     except RecursionError:
+         raise ValueError("maximum nesting depth exceeded") from None
++    if _count_values(value) > MAX_VALUE_COUNT:
++        raise ValueError("value count exceeds the limit")
+     return value

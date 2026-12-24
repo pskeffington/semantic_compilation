@@ -1,0 +1,49 @@
+diff -ruN -x __pycache__ a/src/adaptive_harness/aqc.py b/src/adaptive_harness/aqc.py
+--- a/src/adaptive_harness/aqc.py	2026-12-24 07:37:11.933599385 +0000
++++ b/src/adaptive_harness/aqc.py	2026-12-24 07:37:11.984583809 +0000
+@@ -39,6 +39,9 @@
+     unresolved = [item["ambiguity_id"] for item in package["ir"]["ambiguities"] if item["resolution"] == "unresolved"]
+     if failed or unresolved:
+         raise AqcImportError(f"sealed package carries unresolved problems: {', '.join((failed + unresolved)[:5])}")
++    structural = _structural_violation(package["tasks"])
++    if structural:
++        raise AqcImportError(f"package violates structural invariants: {structural}")
+ 
+ 
+ def _bindings(task: dict) -> None:
+@@ -49,6 +52,35 @@
+         raise AqcImportError("task inputs do not match its producers, requirements and context")
+ 
+ 
++def _structural_violation(tasks):
++    identifiers = [task["task_id"] for task in tasks]
++    if len(set(identifiers)) != len(identifiers):
++        return "duplicate task identifier"
++    graph = {task["task_id"]: task["dependencies"] for task in tasks}
++    state = {}
++    for start in graph:
++        if state.get(start) == 2:
++            continue
++        state[start] = 1
++        stack = [(start, iter(graph.get(start, [])))]
++        while stack:
++            node, children = stack[-1]
++            advanced = False
++            for child in children:
++                status = state.get(child, 0)
++                if status == 1:
++                    return "dependency cycle"
++                if status == 0:
++                    state[child] = 1
++                    stack.append((child, iter(graph.get(child, []))))
++                    advanced = True
++                    break
++            if not advanced:
++                state[node] = 2
++                stack.pop()
++    return None
++
++
+ def import_task(package: dict, task_id: str, authorization: dict, inputs=None, domain: str = "general", criticality: str = "standard") -> Task:
+     check_package(package)
+     digest, inputs = package["integrity"]["package_sha256"], inputs or {}

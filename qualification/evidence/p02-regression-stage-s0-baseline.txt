@@ -1,0 +1,81 @@
+..F..FF..FFEEE
+======================================================================
+ERROR: test_acyclic_accepted_and_dangling_edge_outside_r5 (test_c1_c4_remediation.StructuralInvariantsC4.test_acyclic_accepted_and_dangling_edge_outside_r5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 121, in test_acyclic_accepted_and_dangling_edge_outside_r5
+    self.assertIsNone(self.structural([{"task_id": "a", "dependencies": ["b"]}, {"task_id": "b", "dependencies": []}]))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 111, in structural
+    return p02_aqc._structural_violation(tasks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'adaptive_harness.aqc' has no attribute '_structural_violation'
+
+======================================================================
+ERROR: test_cycle_and_self_loop_rejected (test_c1_c4_remediation.StructuralInvariantsC4.test_cycle_and_self_loop_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 117, in test_cycle_and_self_loop_rejected
+    self.assertEqual(self.structural([{"task_id": "a", "dependencies": ["b"]}, {"task_id": "b", "dependencies": ["a"]}]), "dependency cycle")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 111, in structural
+    return p02_aqc._structural_violation(tasks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'adaptive_harness.aqc' has no attribute '_structural_violation'
+
+======================================================================
+ERROR: test_duplicate_identifier_rejected (test_c1_c4_remediation.StructuralInvariantsC4.test_duplicate_identifier_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 114, in test_duplicate_identifier_rejected
+    self.assertEqual(self.structural([{"task_id": "a", "dependencies": []}, {"task_id": "a", "dependencies": []}]), "duplicate task identifier")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 111, in structural
+    return p02_aqc._structural_violation(tasks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'adaptive_harness.aqc' has no attribute '_structural_violation'
+
+======================================================================
+FAIL: test_forbidden_names_rejected_at_any_depth (test_c1_c4_remediation.ForbiddenMemberNamesC2.test_forbidden_names_rejected_at_any_depth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 48, in test_forbidden_names_rejected_at_any_depth
+    with self.assertRaises(ValueError, msg=text):
+AssertionError: ValueError not raised : {"__proto__":1}
+
+======================================================================
+FAIL: test_above_boundary_rejected (test_c1_c4_remediation.NumericRangeC1.test_above_boundary_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 36, in test_above_boundary_rejected
+    with self.assertRaises(ValueError, msg=text):
+AssertionError: ValueError not raised : 9007199254740992.0
+
+======================================================================
+FAIL: test_canonicalize_rejects_out_of_range_values (test_c1_c4_remediation.NumericRangeC1.test_canonicalize_rejects_out_of_range_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 41, in test_canonicalize_rejects_out_of_range_values
+    with self.assertRaises(ValueError, msg=repr(value)):
+AssertionError: ValueError not raised : 9007199254740992.0
+
+======================================================================
+FAIL: test_octet_limit_boundary_text_and_bytes (test_c1_c4_remediation.SizeAndValueLimitsC3.test_octet_limit_boundary_text_and_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 72, in test_octet_limit_boundary_text_and_bytes
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_value_count_boundary (test_c1_c4_remediation.SizeAndValueLimitsC3.test_value_count_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/pass5/specs/p02-regression/test_c1_c4_remediation.py", line 79, in test_value_count_boundary
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.181s
+
+FAILED (failures=5, errors=3)

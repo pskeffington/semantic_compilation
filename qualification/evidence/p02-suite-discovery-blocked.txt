@@ -1,0 +1,245 @@
+EEEEEEEEEE
+======================================================================
+ERROR: tests.integration.test_adapter (unittest.loader._FailedTest.tests.integration.test_adapter)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.integration.test_adapter
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/integration/test_adapter.py", line 8, in <module>
+    from tests.support import StubModelServer, completion, endpoint_config, quiet_runtime, self_signed
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.integration.test_api (unittest.loader._FailedTest.tests.integration.test_api)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.integration.test_api
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/integration/test_api.py", line 8, in <module>
+    from tests.support import ApiFixture, StubModelServer, aqc_package, completion, endpoint_config, simulation_config, wait_until
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.integration.test_aqc (unittest.loader._FailedTest.tests.integration.test_aqc)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.integration.test_aqc
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/integration/test_aqc.py", line 9, in <module>
+    from tests.support import ROOT, aqc_package, seal
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.integration.test_mcp (unittest.loader._FailedTest.tests.integration.test_mcp)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.integration.test_mcp
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/integration/test_mcp.py", line 8, in <module>
+    from tests.support import MCP_SERVER, StubModelServer, completion, endpoint_config, quiet_runtime
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.recovery.test_lifecycle (unittest.loader._FailedTest.tests.recovery.test_lifecycle)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.recovery.test_lifecycle
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/recovery/test_lifecycle.py", line 10, in <module>
+    from tests.support import ROOT, SIMULATION, Simulation, quiet_runtime, simulation_config
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.regression.test_regressions (unittest.loader._FailedTest.tests.regression.test_regressions)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.regression.test_regressions
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/regression/test_regressions.py", line 6, in <module>
+    from tests.support import ApiFixture, Simulation, StubModelServer, completion, endpoint_config
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.regression.test_review_findings (unittest.loader._FailedTest.tests.regression.test_review_findings)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.regression.test_review_findings
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/regression/test_review_findings.py", line 13, in <module>
+    from tests.support import ROOT, ApiFixture, Simulation, StubModelServer, completion, endpoint_config, quiet_runtime, simulation_config
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.security.test_security (unittest.loader._FailedTest.tests.security.test_security)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.security.test_security
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/security/test_security.py", line 10, in <module>
+    from tests.support import SIMULATION, Simulation, StubModelServer, completion, endpoint_config, quiet_runtime, simulation_config
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.unit.test_contracts (unittest.loader._FailedTest.tests.unit.test_contracts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.unit.test_contracts
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/unit/test_contracts.py", line 3, in <module>
+    from tests.support import SIMULATION, aqc_package, simulation_config
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+======================================================================
+ERROR: tests.unit.test_learning (unittest.loader._FailedTest.tests.unit.test_learning)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.unit.test_learning
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/claude/work/jae/tests/unit/test_learning.py", line 5, in <module>
+    from tests.support import simulation_config
+  File "/home/claude/work/jae/tests/support.py", line 22, in <module>
+    SIMULATION = json.loads((ROOT / "config" / "simulation.json").read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/work/jae/config/simulation.json'
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+FAILED (errors=10)

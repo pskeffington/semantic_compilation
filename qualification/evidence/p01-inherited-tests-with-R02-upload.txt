@@ -1,0 +1,13 @@
+✔ all 1024 ordered five-node DAGs match independent edge deletion searches (56.878576ms)
+✔ edge identity handles embedded separators and rejects invalid DAGs (0.637988ms)
+✔ a report retains both inputs when one producer consumes the other (1.587132ms)
+✔ query creation requires nonempty text and rejects unknown fields (4.33921ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.007908
+tests-with-R02 exit=0

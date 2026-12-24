@@ -1,0 +1,18 @@
+{
+  "closure_cross_implementation": {
+    "p01_bytes": 3565156,
+    "p01_ok": true,
+    "p02_bytes": 3565156,
+    "p02_ok": true
+  },
+  "cross_p01": {
+    "cases": 951,
+    "divergences": 0
+  },
+  "cross_p02": {
+    "by_label": {},
+    "cases": 951,
+    "categories": [],
+    "divergences": 0
+  }
+}

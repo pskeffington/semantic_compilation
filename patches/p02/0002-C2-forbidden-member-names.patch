@@ -1,0 +1,20 @@
+diff -ruN -x __pycache__ a/src/adaptive_harness/canonical.py b/src/adaptive_harness/canonical.py
+--- a/src/adaptive_harness/canonical.py	2026-12-24 07:37:11.965939767 +0000
++++ b/src/adaptive_harness/canonical.py	2026-12-24 07:37:11.972291606 +0000
+@@ -5,6 +5,7 @@
+ from json.encoder import encode_basestring
+ 
+ MAX_SAFE_INTEGER = 2**53 - 1
++FORBIDDEN_MEMBER_NAMES = frozenset({"__proto__", "constructor", "prototype"})
+ 
+ 
+ def _format_float(value: float) -> str:
+@@ -97,6 +98,8 @@
+     keys = [key for key, _ in pairs]
+     if len(set(keys)) != len(keys):
+         raise ValueError("duplicate object key")
++    if any(key in FORBIDDEN_MEMBER_NAMES for key in keys):
++        raise ValueError("forbidden member name")
+     return dict(pairs)
+ 
+ 

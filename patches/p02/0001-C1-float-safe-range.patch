@@ -1,0 +1,46 @@
+diff -ruN -x __pycache__ a/src/adaptive_harness/canonical.py b/src/adaptive_harness/canonical.py
+--- a/src/adaptive_harness/canonical.py	2026-12-24 07:37:11.933672513 +0000
++++ b/src/adaptive_harness/canonical.py	2026-12-24 07:37:11.965939767 +0000
+@@ -55,6 +55,8 @@
+             raise ValueError("integer outside the IEEE-754 safe range")
+         return str(value)
+     if isinstance(value, float):
++        if abs(value) > MAX_SAFE_INTEGER:
++            raise ValueError("float outside the IEEE-754 safe range")
+         return _format_float(value)
+     if isinstance(value, str):
+         return _string(value)
+@@ -78,6 +80,15 @@
+     return sha256_hex(canonicalize(value))
+ 
+ 
++def _parse_bounded_float(token):
++    value = float(token)
++    if not math.isfinite(value):
++        raise ValueError("non-finite numbers are not representable")
++    if abs(value) > MAX_SAFE_INTEGER:
++        raise ValueError("number outside the IEEE-754 safe range")
++    return value
++
++
+ def _reject_constant(name):
+     raise ValueError(f"non-finite constant {name} is not permitted")
+ 
+@@ -103,7 +114,7 @@
+         if not value.isascii():
+             value.encode("utf-8")
+     elif isinstance(value, float):
+-        if not math.isfinite(value):
++        if not math.isfinite(value) or abs(value) > MAX_SAFE_INTEGER:
+             raise ValueError("number is outside the representable range")
+     elif isinstance(value, int) and abs(value) > MAX_SAFE_INTEGER:
+         raise ValueError("integer outside the IEEE-754 safe range")
+@@ -113,7 +124,7 @@
+     if isinstance(text, bytes):
+         text = text.decode("utf-8")
+     try:
+-        value = json.loads(text, parse_constant=_reject_constant, object_pairs_hook=_unique_pairs)
++        value = json.loads(text, parse_constant=_reject_constant, object_pairs_hook=_unique_pairs, parse_float=_parse_bounded_float)
+         _check(value, max_depth)
+     except RecursionError:
+         raise ValueError("maximum nesting depth exceeded") from None

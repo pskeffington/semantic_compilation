@@ -1,0 +1,23 @@
+{
+  "maximum_token_length": 5,
+  "tokens_enumerated": 216400,
+  "tokens_admitted_as_single_number": 178834,
+  "distinct_values": 147538,
+  "max_expansion_ratio": 4.0,
+  "witness_tokens": [
+    "1e15",
+    "1E15",
+    "2e15",
+    "2E15",
+    "3e15",
+    "3E15",
+    "4e15",
+    "4E15",
+    "5e15",
+    "5E15",
+    "6e15",
+    "6E15"
+  ],
+  "max_canonical_length": 17,
+  "seconds": 6.15
+}

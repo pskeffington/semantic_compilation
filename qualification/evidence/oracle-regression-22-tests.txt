@@ -1,0 +1,27 @@
+test_104729_is_prime_and_is_the_10000th_prime (test_reference_oracle.ArithmeticTests.test_104729_is_prime_and_is_the_10000th_prime) ... ok
+test_104729_modulo_17_is_9 (test_reference_oracle.ArithmeticTests.test_104729_modulo_17_is_9) ... ok
+test_323_has_integer_square_root_17 (test_reference_oracle.ArithmeticTests.test_323_has_integer_square_root_17) ... ok
+test_isqrt_matches_reference_on_boundaries_and_random_values (test_reference_oracle.ArithmeticTests.test_isqrt_matches_reference_on_boundaries_and_random_values) ... ok
+test_modulo_is_euclidean (test_reference_oracle.ArithmeticTests.test_modulo_is_euclidean) ... ok
+test_primality_matches_sieve_up_to_50000 (test_reference_oracle.ArithmeticTests.test_primality_matches_sieve_up_to_50000) ... ok
+test_duplicate_members_and_nan_are_rejected (test_reference_oracle.CanonicalTests.test_duplicate_members_and_nan_are_rejected) ... ok
+test_known_canonical_form_and_digest (test_reference_oracle.CanonicalTests.test_known_canonical_form_and_digest) ... ok
+test_member_order_and_whitespace_do_not_change_digest (test_reference_oracle.CanonicalTests.test_member_order_and_whitespace_do_not_change_digest) ... ok
+test_round_trip_is_identity_on_canonical_text (test_reference_oracle.CanonicalTests.test_round_trip_is_identity_on_canonical_text) ... ok
+test_single_value_mutation_changes_digest (test_reference_oracle.CanonicalTests.test_single_value_mutation_changes_digest) ... ok
+test_satisfiability_matches_product_enumeration (test_reference_oracle.ConstraintPropertyTests.test_satisfiability_matches_product_enumeration) ... ok
+test_acyclic_random_specifications_match_naive_evaluation (test_reference_oracle.DagPropertyTests.test_acyclic_random_specifications_match_naive_evaluation) ... ok
+test_evaluation_is_invariant_under_task_reordering (test_reference_oracle.DagPropertyTests.test_evaluation_is_invariant_under_task_reordering) ... ok
+test_random_specifications_classify_cycles_and_witnesses (test_reference_oracle.DagPropertyTests.test_random_specifications_classify_cycles_and_witnesses) ... ok
+test_taints_equal_reachable_untrusted_inputs (test_reference_oracle.DagPropertyTests.test_taints_equal_reachable_untrusted_inputs) ... ok
+test_compilation_preserves_value_and_runtime_failure (test_reference_oracle.ExpressionPreservationTests.test_compilation_preserves_value_and_runtime_failure) ... ok
+test_every_fixture_matches_expectation (test_reference_oracle.FixtureConformanceTests.test_every_fixture_matches_expectation) ... ok
+test_fixture_file_covers_required_categories (test_reference_oracle.FixtureConformanceTests.test_fixture_file_covers_required_categories) ... ok
+test_reported_cycle_witnesses_are_genuine (test_reference_oracle.FixtureConformanceTests.test_reported_cycle_witnesses_are_genuine) ... ok
+test_package_verification_detects_mutation (test_reference_oracle.GateTests.test_package_verification_detects_mutation) ... ok
+test_untrusted_instruction_segments_never_change_package_digest (test_reference_oracle.GateTests.test_untrusted_instruction_segments_never_change_package_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.142s
+
+OK
