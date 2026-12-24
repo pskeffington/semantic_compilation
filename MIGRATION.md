@@ -1,6 +1,6 @@
 # Controlled migration
 
-The destination is public. Do not import private source, research, internal paths, logs, credentials or fixtures without explicit publication authorization. A private destination is preferred for initial recovery. Source repositories remain unchanged.
+The destination is public. Programmatic migration is authorized. Exclude credentials, secure data, sensitive infrastructure details and unsanitized logs. Review licenses and sensitive content before import. Source repositories remain unchanged.
 
 ## Candidate classes
 
@@ -26,4 +26,4 @@ The destination is public. Do not import private source, research, internal path
 7. Freeze versioned contracts and negative fixtures. Validate on macOS ARM64 and Linux.
 8. Obtain independent review before promotion. Keep original repositories intact.
 
-For every imported file record source repository, commit, path, blob hash, destination path, license, disposition and validation evidence. Never copy generated build directories, databases, secrets or unreviewed logs. No source import has been performed in this public bootstrap.
+For every imported file record source repository, commit, path, blob hash, destination path, license, disposition and validation evidence. Never copy generated build directories, databases, secrets or unreviewed logs. Initial source slice recovered at repository root; see PROVENANCE.json. Complete dependency recovery and independent screening remain pending.
