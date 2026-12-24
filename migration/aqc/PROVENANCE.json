@@ -1,0 +1,68 @@
+{
+  "source": "pskeffington/atomic_query_compiler",
+  "revision": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5",
+  "files": [
+    {
+      "path": "src/compiler/parsing/lexicon.ts",
+      "blob": "30742c40091b6bb598b2206f6abe0bee2309a39691ea02f47ffa6b1c7aa4db6e"
+    },
+    {
+      "path": "src/compiler/semantic/analyze.ts",
+      "blob": "200541db4e54c3c45d28381cd540f5d846ff38cd4c1b6c059aec646e2dcf4c28"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "5b75181116eb1aaa31e57a145b093991ffbff6e24e8bbe03dc849eb25e6fc348"
+    },
+    {
+      "path": "src/compiler/parsing/segment.ts",
+      "blob": "a5757172b6a9a170cfac369e5deb49968fc2e22b9a1410535d7aefce1f24cc9a"
+    },
+    {
+      "path": "src/compiler/decomposition/decompose.ts",
+      "blob": "d1009c0763a4c2b3e01829aaf2d59a7d1389aa272d9c9bea49273da9c614ba0a"
+    },
+    {
+      "path": "src/compiler/limits.ts",
+      "blob": "e1747ca32828e801126f1b6327cdcf9cb13bfb1cdca54f0c3ffc827e1c28ac80"
+    },
+    {
+      "path": "src/compiler/pipeline.ts",
+      "blob": "ea751f8c9123c81998cb46587b4d595f32f86c156dd0bad59137319661aaf72a"
+    },
+    {
+      "path": "src/objects/types.ts",
+      "blob": "96582aa2307e6d89229aac676c8fb035105ab77d722b69c14396693baeedd02d"
+    },
+    {
+      "path": "src/compiler/state.ts",
+      "blob": "8a2f2f48cd3531571a807b66b9b0de4e6f3e9f9351a96702fc4e0c307fd9b6fd"
+    },
+    {
+      "path": "src/canonical/jcs.ts",
+      "blob": "f7757701d21efa791466e00e8578079b27a8204b60db91dd48cba1390a551c96"
+    },
+    {
+      "path": "schemas/atomic-task.schema.json",
+      "blob": "b1385b33d01c25f2da614c693decf3fcacac01d6fc84d1b30b4bb9bd529fe1ec"
+    },
+    {
+      "path": "schemas/common.schema.json",
+      "blob": "5ba27d1bdfc79c11a24ee20ee83f9b55f4f4df94bf404fe2942fe1857b56e89c"
+    },
+    {
+      "path": "src/schema/validator.ts",
+      "blob": "ee6c3f6d4f1d286d206d95d722093d428c86823871e1974144841b1fbdf34f49"
+    },
+    {
+      "path": "schemas/compiled-query.schema.json",
+      "blob": "0a33e74ead7e28eee559cf868ebd186c830c40dc57471525fddf278951582720"
+    },
+    {
+      "path": "schemas/execution-package.schema.json",
+      "blob": "9c492dfdf0b4393f63e75c5d8d1da63221c23b32c977bb34c58b2d5760239cb5"
+    }
+  ],
+  "held": [],
+  "status": "Partial source recovery; not buildable or qualified; heuristic secret screening only"
+}
