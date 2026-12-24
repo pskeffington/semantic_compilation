@@ -2,7 +2,7 @@ export const SCHEMA_VERSION = "1.0.0";
 export const IR_VERSION = "aqc-ir/1.0.0";
 export const PACKAGE_SCHEMA = "aqc-execution-package/1.0.0";
 export const TASK_CONTRACT = "AtomicTaskContractV1";
-export const COMPILER_NAME = "atomic-query-compiler";
+export const COMPILER_NAME = "semantic_compilation";
 export const COMPILER_VERSION = "0.1.0";
 export const IMPLEMENTATION_ORIGIN = "claude";
 
