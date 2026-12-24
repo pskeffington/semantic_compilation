@@ -37,7 +37,12 @@ def inference(system, user):
         headers={"Content-Type": "application/json"}
     )
     start = time.monotonic()
-    with urllib.request.urlopen(request, timeout=180) as response:
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    with opener.open(request, timeout=180) as response:
         data = json.load(response)
 
     choice = data["choices"][0]
@@ -82,6 +87,13 @@ def execute(query):
             or len(prompts) != len(package["compiled_prompts"])
             or set(prompts) != set(tasks)):
         raise RuntimeError("Invalid task inventory")
+
+    seen = set()
+    for task_id in order:
+        task = tasks[task_id]
+        if task["validation_status"] != "valid" or not set(task["dependencies"]) <= seen:
+            raise RuntimeError("Invalid task or dependency order")
+        seen.add(task_id)
 
     completed = {}
 
