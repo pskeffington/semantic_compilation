@@ -422,12 +422,18 @@ export function detectAmbiguity(state: CompilerState): ChangeRecord[] {
   for (const requirement of state.requirements) {
     const terms = VAGUE_TERMS.filter((term) => vaguePattern(term).test(requirement.text));
     if (terms.length > 0) pending.push({ kind: "vague_term", text: terms.join(", "), subject_ids: [requirement.requirement_id], resolution: "unresolved", assumption: `Vague term(s) "${terms.join('", "')}" lack a measurable criterion; the executor must state the criterion it applied.` });
-    if (/^(it|this|that|them|these|those|one)$/i.test(requirement.target.split(" ")[0] ?? "")) {
+    const isPronounReferent = /^(it|this|that|them|these|those|one)$/i.test(requirement.target.split(" ")[0] ?? "");
+    const isAnaphoricTarget = /^(each|every|the|these|those|such)\s+(formula|formulas|equation|equations|step|steps|metric|metrics|calculation|calculations|result|results|value|values|output|outputs|measure|measures)\b/i.test(requirement.target.trim());
+    if (isPronounReferent || isAnaphoricTarget) {
       const index = state.requirements.indexOf(requirement);
       const previous = state.requirements[index - 1];
-      pending.push(previous
-        ? { kind: "unresolved_referent", text: requirement.target, subject_ids: [requirement.requirement_id, previous.requirement_id], resolution: "assumed", assumption: `"${requirement.target}" is assumed to refer to "${previous.target}" from ${previous.requirement_id}.` }
-        : { kind: "unresolved_referent", text: requirement.target, subject_ids: [requirement.requirement_id], resolution: "unresolved", assumption: `The referent of "${requirement.target}" is not identified in the query.` });
+      if (isPronounReferent) {
+        pending.push(previous
+          ? { kind: "unresolved_referent", text: requirement.target, subject_ids: [requirement.requirement_id, previous.requirement_id], resolution: "assumed", assumption: `"${requirement.target}" is assumed to refer to "${previous.target}" from ${previous.requirement_id}.` }
+          : { kind: "unresolved_referent", text: requirement.target, subject_ids: [requirement.requirement_id], resolution: "unresolved", assumption: `The referent of "${requirement.target}" is not identified in the query.` });
+      } else if (!previous) {
+        pending.push({ kind: "unresolved_referent", text: requirement.target, subject_ids: [requirement.requirement_id], resolution: "unresolved", assumption: `The referent of "${requirement.target}" has no preceding objective in the query.` });
+      }
     }
   }
   for (const constraint of state.constraints) {

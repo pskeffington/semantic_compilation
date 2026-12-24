@@ -3,6 +3,7 @@ import { canonicalHash, canonicalize, parseStrictJson } from "../canonical/jcs.j
 import { encodeData } from "../compiler/codegen/render.js";
 import { significantTerms } from "../compiler/parsing/lexicon.js";
 import { isActionStart } from "../compiler/semantic/analyze.js";
+import { evaluateSourceCoverage } from "../compiler/semantic/coverage.js";
 import { splitClauses } from "../compiler/parsing/segment.js";
 import type { SchemaRegistry } from "../schema/validator.js";
 import { layeredTopologicalSort, layersArePartition, orderRespectsEdges, type Edge } from "./kernel.js";
@@ -103,6 +104,20 @@ export function structuralChecks(pkg: ExecutionPackage, registry: SchemaRegistry
   const unmapped = requirementIds.filter((id) => !mapped.has(id));
   const unknownSources = [...mapped].filter((id) => !requirementIds.includes(id));
   record("requirement_task_mapping_complete", "structural", unmapped.length === 0 && unknownSources.length === 0, [...unmapped, ...unknownSources], unmapped.length === 0 ? `all ${requirementIds.length} requirements map to tasks` : `unmapped requirements: ${unmapped.join(", ")}`);
+  const coverageReport = evaluateSourceCoverage(pkg);
+  record(
+    "source_coverage_complete",
+    "structural",
+    coverageReport.mechanically_verified,
+    [
+      ...coverageReport.omitted_requirements,
+      ...coverageReport.incomplete_objectives.map((o) => `${o.task_id}:${o.reason}`),
+      ...coverageReport.unresolved_references,
+    ],
+    coverageReport.mechanically_verified
+      ? `source-to-task coverage mechanically verified (${coverageReport.semantic_equivalence_status})`
+      : "omitted requirements, incomplete objectives, or unresolved references detected",
+  );
   const constraintIds = new Set(pkg.ir.constraints.map((c) => c.constraint_id));
   const unknownConstraintRefs = pkg.tasks.flatMap((t) => t.constraints.filter((c) => !constraintIds.has(c)).map((c) => `${t.task_id}:${c}`));
   const missing: string[] = [];

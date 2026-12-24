@@ -85,34 +85,159 @@ function splitSentences(line: string): string[] {
 export function segmentUnits(text: string, maxUnits: number): Unit[] {
   const units: Unit[] = [];
   let cursor = 0;
+
+  // Map a sentence/fragment from a joined block back to its exact UTF-16 span in `text`.
   const locate = (fragment: string): Span => {
-    const start = text.indexOf(fragment, cursor);
-    const resolved = start >= 0 ? start : cursor;
-    cursor = resolved + fragment.length;
-    return { start: resolved, end: resolved + fragment.length };
+    const exact = text.indexOf(fragment, cursor);
+    if (exact >= 0) {
+      cursor = exact + fragment.length;
+      return { start: exact, end: exact + fragment.length };
+    }
+    // Fragment may span soft-wrapped newlines in `text`: match whitespace flexibly.
+    const tokens = fragment.trim().split(/\s+/).filter(Boolean);
+    if (tokens.length > 0) {
+      const escaped = tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const flexRe = new RegExp(escaped.join("\\s+"), "g");
+      flexRe.lastIndex = cursor;
+      const m = flexRe.exec(text);
+      if (m) {
+        cursor = m.index + m[0].length;
+        return { start: m.index, end: m.index + m[0].length };
+      }
+    }
+    const fallbackStart = Math.min(cursor, text.length);
+    return { start: fallbackStart, end: fallbackStart };
   };
-  for (const line of text.split("\n")) {
-    if (line === "") continue;
-    const bullet = /^([-*+•]|\d+[.)]|[a-z][.)]|\(\d+\))\s+(.*)$/.exec(line);
+
+  const pushUnit = (fragment: string, form: Unit["form"]) => {
+    if (units.length >= maxUnits) throw new SegmentLimitError(maxUnits);
+    units.push({ index: units.length, text: fragment, span: locate(fragment), form });
+  };
+
+  const lines = text.split("\n");
+  let i = 0;
+  let proseBuffer: string[] = [];
+
+  const flushProse = () => {
+    if (proseBuffer.length === 0) return;
+    const joined = proseBuffer.join(" ").replace(/\s+/g, " ").trim();
+    proseBuffer = [];
+    if (!joined) return;
+    for (const sentence of splitSentences(joined)) {
+      pushUnit(sentence, "sentence");
+    }
+  };
+
+  const isHeading = (line: string) => /^#{1,6}\s+/.test(line) || (/:$/.test(line) && line.split(" ").length <= 8);
+  const isBullet = (line: string) => /^([-*+•]|\d+[.)]|[a-z][.)]|\(\d+\))\s+(.*)$/.exec(line);
+  const isTableRow = (line: string) => /^\|.*\|$/.test(line.trim());
+  const isFence = (line: string) => /^(```|~~~)/.test(line.trim());
+  const isMathBlockStart = (line: string) => /^(\$\$|\\\[)/.test(line.trim());
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Blank line: paragraph boundary
+    if (line === "") {
+      flushProse();
+      i++;
+      continue;
+    }
+
+    // Fenced code block: preserve as single unit
+    if (isFence(line)) {
+      flushProse();
+      const fenceMarker = line.trim().slice(0, 3);
+      const block: string[] = [line];
+      i++;
+      while (i < lines.length) {
+        block.push(lines[i]);
+        if (lines[i].trim().startsWith(fenceMarker)) {
+          i++;
+          break;
+        }
+        i++;
+      }
+      pushUnit(block.join("\n"), "sentence");
+      continue;
+    }
+
+    // Display math block ($$...$$ or \[...\]): preserve as single unit
+    if (isMathBlockStart(line)) {
+      flushProse();
+      const endMarker = line.trim().startsWith("$$") ? "$$" : "\\]";
+      const block: string[] = [line];
+      if (!line.trim().endsWith(endMarker) || line.trim() === endMarker) {
+        i++;
+        while (i < lines.length) {
+          block.push(lines[i]);
+          if (lines[i].trim().endsWith(endMarker)) {
+            i++;
+            break;
+          }
+          i++;
+        }
+      } else {
+        i++;
+      }
+      pushUnit(block.join("\n"), "sentence");
+      continue;
+    }
+
+    // Markdown table: group contiguous table rows
+    if (isTableRow(line)) {
+      flushProse();
+      const table: string[] = [line];
+      i++;
+      while (i < lines.length && isTableRow(lines[i])) {
+        table.push(lines[i]);
+        i++;
+      }
+      pushUnit(table.join("\n"), "sentence");
+      continue;
+    }
+
+    // Heading
+    if (isHeading(line)) {
+      flushProse();
+      const heading = line.replace(/^#{1,6}\s+/, "");
+      pushUnit(heading, "heading");
+      i++;
+      continue;
+    }
+
+    // Bullet or numbered list item (with soft-wrapped continuation lines)
+    const bullet = isBullet(line);
     if (bullet) {
-      const body = bullet[2].trim();
+      flushProse();
+      const form: Unit["form"] = /^\d|\(\d/.test(bullet[1]) ? "numbered" : "bullet";
+      const itemLines: string[] = [bullet[2].trim()];
+      i++;
+      while (
+        i < lines.length &&
+        lines[i] !== "" &&
+        !isBullet(lines[i]) &&
+        !isHeading(lines[i]) &&
+        !isFence(lines[i]) &&
+        !isTableRow(lines[i]) &&
+        !isMathBlockStart(lines[i])
+      ) {
+        itemLines.push(lines[i].trim());
+        i++;
+      }
+      const body = itemLines.join(" ").replace(/\s+/g, " ").trim();
       for (const sentence of splitSentences(body)) {
-        if (units.length >= maxUnits) throw new SegmentLimitError(maxUnits);
-        units.push({ index: units.length, text: sentence, span: locate(sentence), form: /^\d|\(\d/.test(bullet[1]) ? "numbered" : "bullet" });
+        pushUnit(sentence, form);
       }
       continue;
     }
-    if (/^#{1,6}\s+/.test(line) || (/:$/.test(line) && line.split(" ").length <= 8)) {
-      const heading = line.replace(/^#{1,6}\s+/, "");
-      if (units.length >= maxUnits) throw new SegmentLimitError(maxUnits);
-      units.push({ index: units.length, text: heading, span: locate(heading), form: "heading" });
-      continue;
-    }
-    for (const sentence of splitSentences(line)) {
-      if (units.length >= maxUnits) throw new SegmentLimitError(maxUnits);
-      units.push({ index: units.length, text: sentence, span: locate(sentence), form: "sentence" });
-    }
+
+    // Regular prose line: accumulate into paragraph buffer
+    proseBuffer.push(line.trim());
+    i++;
   }
+
+  flushProse();
   return units;
 }
 

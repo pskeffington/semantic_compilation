@@ -106,24 +106,30 @@ export function inferDependencies(state: CompilerState): ChangeRecord[] {
       for (const earlier of state.requirements.slice(0, index)) for (const from of tasksByRequirement.get(earlier.requirement_id) ?? []) for (const to of own) add(from.task_id, to.task_id, "explicit_order", "final step depends on all preceding work");
     }
   });
+  const REFERENTIAL_INSTRUCTION = /\b(each|every|the|these|those|such)\s+(formula|formulas|equation|equations|step|steps|metric|metrics|calculation|calculations|result|results|value|values|output|outputs|measure|measures)\b/i;
   for (let i = 0; i < state.tasks.length; i++) {
     const producer = state.tasks[i];
     if (!PRODUCER_CATEGORIES.has(producer.category)) continue;
     const producerRequirement = requirementOf.get(producer.source_requirement_ids[0])!;
     const head = headTerm(extractTarget(producer.objective, producerRequirement.verb) || producerRequirement.target);
-    if (!head) continue;
     for (let j = i + 1; j < state.tasks.length; j++) {
       const consumer = state.tasks[j];
       if (consumer.source_requirement_ids.some((id) => producer.source_requirement_ids.includes(id)) && state.profile.split_enumerations) continue;
       if (CATEGORY_RANK[consumer.category] < CATEGORY_RANK[producer.category]) continue;
       const consumerTerms = significantTerms(consumer.objective);
-      if (consumerTerms.includes(head)) {
+      if (head && consumerTerms.includes(head)) {
         add(producer.task_id, consumer.task_id, "artifact_flow", `consumes artifact "${head}" produced by ${producer.task_id}`);
         continue;
       }
       const consumerWords = new Set(consumer.objective.toLowerCase().split(/[^a-z0-9]+/));
       const nominal = [...verbForms(producerRequirement.verb).filter((form) => form !== producerRequirement.verb), ...(CATEGORY_NOMINALS[producer.category] ?? [])].find((form) => consumerWords.has(form));
-      if (nominal) add(producer.task_id, consumer.task_id, "artifact_flow", `refers to the ${producer.category} output of ${producer.task_id} ("${nominal}")`);
+      if (nominal) {
+        add(producer.task_id, consumer.task_id, "artifact_flow", `refers to the ${producer.category} output of ${producer.task_id} ("${nominal}")`);
+        continue;
+      }
+      if (REFERENTIAL_INSTRUCTION.test(consumer.objective)) {
+        add(producer.task_id, consumer.task_id, "artifact_flow", `referential instruction "${consumer.objective}" depends on preceding ${producer.category} objective ${producer.task_id}`);
+      }
     }
   }
   const unitOf = new Map(state.requirements.map((req) => [req.requirement_id, state.clauses.find((c) => c.kind === "action" && c.span.start === req.spans[0].start)?.unit_index ?? -1]));

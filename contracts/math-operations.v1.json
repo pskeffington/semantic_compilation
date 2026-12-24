@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_id": "aqc.math.execution-contracts/1.0.0",
+  "authority": "reference_specification_only",
+  "ownership": {
+    "p01_compiler": "proposes_tasks_only",
+    "p02_execution": "owns_runtime_execution",
+    "p03_verification": "owns_independent_verification"
+  },
+  "operations": {
+    "integer_add": { "inputs": ["int", "int"], "output": "int", "undefined_when": [] },
+    "integer_sub": { "inputs": ["int", "int"], "output": "int", "undefined_when": [] },
+    "integer_mul": { "inputs": ["int", "int"], "output": "int", "undefined_when": [] },
+    "integer_div": { "inputs": ["int", "int"], "output": "int", "undefined_when": ["divisor == 0"] },
+    "integer_mod": { "inputs": ["int", "int"], "output": "int", "undefined_when": ["modulus <= 0"] },
+    "mod_pow": { "inputs": ["int", "int", "int"], "output": "int", "undefined_when": ["exponent < 0", "modulus <= 0"] },
+    "is_prime": { "inputs": ["int"], "output": "bool", "undefined_when": [] },
+    "isqrt": { "inputs": ["int"], "output": "int", "undefined_when": ["n < 0"] },
+    "confusion_matrix_metrics": {
+      "inputs": { "tp": "nonneg_int", "fn": "nonneg_int", "tn": "nonneg_int", "fp": "nonneg_int" },
+      "outputs": {
+        "sensitivity": "float|undefined",
+        "specificity": "float|undefined",
+        "ppv": "float|undefined",
+        "npv": "float|undefined",
+        "accuracy": "float|undefined"
+      },
+      "undefined_when": [
+        "sensitivity: tp + fn == 0",
+        "specificity: tn + fp == 0",
+        "ppv: tp + fp == 0",
+        "npv: tn + fn == 0",
+        "accuracy: tp + fn + tn + fp == 0"
+      ]
+    },
+    "descriptive_stats": {
+      "inputs": { "values": "array<finite_number>" },
+      "outputs": {
+        "count": "int",
+        "mean": "float|undefined",
+        "median": "float|undefined",
+        "variance_population": "float|undefined",
+        "variance_sample": "float|undefined",
+        "stddev_population": "float|undefined",
+        "stddev_sample": "float|undefined"
+      },
+      "undefined_when": [
+        "mean, median, variance_population, stddev_population: count == 0",
+        "variance_sample, stddev_sample: count < 2",
+        "any: non-finite input (NaN, Inf)"
+      ]
+    }
+  }
+}
