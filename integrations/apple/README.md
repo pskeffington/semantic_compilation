@@ -56,3 +56,20 @@ Source: maintainer-supplied live terminal output, 2026-12-24. Exact local source
 ## Next pass
 
 The gateway and adapter are now tracked. Record native smoke tests against the tracked revision and confirm sensitive-content screening, then implement functional inference and deterministic mathematical routing without removing diagnostic mode. Keep the gateway bound to loopback. No P02/P03 qualification or release authority is implied.
+
+## A05 opt-in inference
+
+Keep the default diagnostic mode for regression. Stop the existing gateway before starting another on port 8788. Start the Apple inference service in a separate terminal with the system provider explicitly selected:
+
+```sh
+fm serve --host 127.0.0.1 --port 1976 --model-provider system
+```
+
+Then from the repository root:
+
+```sh
+python3 -m unittest discover -s integrations/apple -p 'test_*.py'
+python3 integrations/apple/gateway.py --mode inference
+```
+
+Use the existing FM Chat provider registration. Test a standalone text query. The gateway returns task outputs labeled EXECUTED_UNVERIFIED. It uses only the latest user message, not full conversation context, and buffers results before SSE delivery. P02 routing and P03 verification are not integrated. Native tests and upstream CLI compatibility remain pending. To revert to diagnostic behavior, restart without --mode inference.
