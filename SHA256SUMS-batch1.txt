@@ -1,0 +1,2 @@
+d7697387e5b4938d9215a6fe3bf67619736b5d5e078b1d0459771d579de66551  a06-deterministic-math-batch1.zip
+43b1b5666f523e5ff0bbac9cc55a2d483db965f46985295f417dcecd038efb7b  a06-deterministic-math/SHA256SUMS

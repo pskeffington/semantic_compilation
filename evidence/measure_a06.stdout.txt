@@ -1,0 +1,4 @@
+benchmark-a AUTHORIZED {'compile': (622.6, 666.9), 'execute': (646.4, 697.1), 'verify': (2179.8, 2315.3)}
+benchmark-b AUTHORIZED {'compile': (621.1, 667.9), 'execute': (643.0, 696.4), 'verify': (2166.8, 2311.0)}
+maximum-admissible-counts AUTHORIZED {'compile': (625.1, 679.4), 'execute': (647.9, 696.4), 'verify': (2188.1, 2342.7)}
+peak_resident_set_kib 18408

@@ -1,0 +1,55 @@
+{
+  "schema": "semantic-compilation.a06-fixtures/1",
+  "derivation": "Expected values derived by hand from the textbook definitions in METHOD.md section 2 (reduced fractions; PERCENT decimals rounded HALF_EVEN to two places). No candidate implementation generated these values.",
+  "policy": {"rounding": "HALF_EVEN", "places": 2, "unit": "PERCENT"},
+  "cases": [
+    {"case_id": "benchmark-A", "cells": {"TP": 90, "FN": 10, "TN": 180, "FP": 20}, "expected": {
+      "SENSITIVITY": {"status": "EXACT", "numerator": 9, "denominator": 10, "decimal": "90.00"},
+      "SPECIFICITY": {"status": "EXACT", "numerator": 9, "denominator": 10, "decimal": "90.00"},
+      "PPV": {"status": "EXACT", "numerator": 9, "denominator": 11, "decimal": "81.82"},
+      "NPV": {"status": "EXACT", "numerator": 18, "denominator": 19, "decimal": "94.74"},
+      "ACCURACY": {"status": "EXACT", "numerator": 9, "denominator": 10, "decimal": "90.00"}}},
+    {"case_id": "benchmark-B", "cells": {"TP": 60, "FN": 40, "TN": 90, "FP": 10}, "expected": {
+      "SENSITIVITY": {"status": "EXACT", "numerator": 3, "denominator": 5, "decimal": "60.00"},
+      "SPECIFICITY": {"status": "EXACT", "numerator": 9, "denominator": 10, "decimal": "90.00"},
+      "PPV": {"status": "EXACT", "numerator": 6, "denominator": 7, "decimal": "85.71"},
+      "NPV": {"status": "EXACT", "numerator": 9, "denominator": 13, "decimal": "69.23"},
+      "ACCURACY": {"status": "EXACT", "numerator": 3, "denominator": 4, "decimal": "75.00"}}},
+    {"case_id": "balanced", "cells": {"TP": 50, "FN": 50, "TN": 50, "FP": 50}, "expected": {
+      "SENSITIVITY": {"status": "EXACT", "numerator": 1, "denominator": 2, "decimal": "50.00"},
+      "SPECIFICITY": {"status": "EXACT", "numerator": 1, "denominator": 2, "decimal": "50.00"},
+      "PPV": {"status": "EXACT", "numerator": 1, "denominator": 2, "decimal": "50.00"},
+      "NPV": {"status": "EXACT", "numerator": 1, "denominator": 2, "decimal": "50.00"},
+      "ACCURACY": {"status": "EXACT", "numerator": 1, "denominator": 2, "decimal": "50.00"}}},
+    {"case_id": "zero-event-no-positives", "cells": {"TP": 0, "FN": 0, "TN": 5, "FP": 3}, "expected": {
+      "SENSITIVITY": {"status": "UNDEFINED", "undefined_operand": "sum.ACTUAL_POSITIVE"},
+      "SPECIFICITY": {"status": "EXACT", "numerator": 5, "denominator": 8, "decimal": "62.50"},
+      "PPV": {"status": "EXACT", "numerator": 0, "denominator": 1, "decimal": "0.00"},
+      "NPV": {"status": "EXACT", "numerator": 1, "denominator": 1, "decimal": "100.00"},
+      "ACCURACY": {"status": "EXACT", "numerator": 5, "denominator": 8, "decimal": "62.50"}}},
+    {"case_id": "zero-event-no-negatives", "cells": {"TP": 4, "FN": 0, "TN": 0, "FP": 0}, "expected": {
+      "SENSITIVITY": {"status": "EXACT", "numerator": 1, "denominator": 1, "decimal": "100.00"},
+      "SPECIFICITY": {"status": "UNDEFINED", "undefined_operand": "sum.ACTUAL_NEGATIVE"},
+      "PPV": {"status": "EXACT", "numerator": 1, "denominator": 1, "decimal": "100.00"},
+      "NPV": {"status": "UNDEFINED", "undefined_operand": "sum.PREDICTED_NEGATIVE"},
+      "ACCURACY": {"status": "EXACT", "numerator": 1, "denominator": 1, "decimal": "100.00"}}},
+    {"case_id": "all-zero", "cells": {"TP": 0, "FN": 0, "TN": 0, "FP": 0}, "expected": {
+      "SENSITIVITY": {"status": "UNDEFINED", "undefined_operand": "sum.ACTUAL_POSITIVE"},
+      "SPECIFICITY": {"status": "UNDEFINED", "undefined_operand": "sum.ACTUAL_NEGATIVE"},
+      "PPV": {"status": "UNDEFINED", "undefined_operand": "sum.PREDICTED_POSITIVE"},
+      "NPV": {"status": "UNDEFINED", "undefined_operand": "sum.PREDICTED_NEGATIVE"},
+      "ACCURACY": {"status": "UNDEFINED", "undefined_operand": "sum.TOTAL"}}},
+    {"case_id": "label-swapped-B", "cells": {"TP": 90, "FN": 10, "TN": 60, "FP": 40}, "expected": {
+      "SENSITIVITY": {"status": "EXACT", "numerator": 9, "denominator": 10, "decimal": "90.00"},
+      "SPECIFICITY": {"status": "EXACT", "numerator": 3, "denominator": 5, "decimal": "60.00"},
+      "PPV": {"status": "EXACT", "numerator": 9, "denominator": 13, "decimal": "69.23"},
+      "NPV": {"status": "EXACT", "numerator": 6, "denominator": 7, "decimal": "85.71"},
+      "ACCURACY": {"status": "EXACT", "numerator": 3, "denominator": 4, "decimal": "75.00"}}}
+  ],
+  "observed_maintainer_claims": {
+    "source": "A06 maintainer observation, post-remediation native run (values as reported; not reproduced here)",
+    "benchmark-A": {"SENSITIVITY": "90.00", "SPECIFICITY": "90.00", "PPV": "90.00", "NPV": "90.00", "ACCURACY": "90.00"},
+    "benchmark-B": {"SENSITIVITY": "83.33", "SPECIFICITY": "83.33", "PPV": "83.33", "NPV": "83.33", "ACCURACY": "83.33"},
+    "expected_correct": {"benchmark-A": ["ACCURACY", "SENSITIVITY", "SPECIFICITY"], "benchmark-B": []}
+  }
+}

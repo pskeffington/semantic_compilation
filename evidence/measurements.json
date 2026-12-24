@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "case": "benchmark-a",
+      "decision": "AUTHORIZED",
+      "stages": {
+        "compile": {
+          "max_us": 1115.2,
+          "n": 2000,
+          "p50_us": 622.6,
+          "p95_us": 666.9
+        },
+        "execute": {
+          "max_us": 1617.5,
+          "n": 2000,
+          "p50_us": 646.4,
+          "p95_us": 697.1
+        },
+        "verify": {
+          "max_us": 5146.6,
+          "n": 2000,
+          "p50_us": 2179.8,
+          "p95_us": 2315.3
+        }
+      }
+    },
+    {
+      "case": "benchmark-b",
+      "decision": "AUTHORIZED",
+      "stages": {
+        "compile": {
+          "max_us": 1252.7,
+          "n": 2000,
+          "p50_us": 621.1,
+          "p95_us": 667.9
+        },
+        "execute": {
+          "max_us": 1016.2,
+          "n": 2000,
+          "p50_us": 643.0,
+          "p95_us": 696.4
+        },
+        "verify": {
+          "max_us": 3880.4,
+          "n": 2000,
+          "p50_us": 2166.8,
+          "p95_us": 2311.0
+        }
+      }
+    },
+    {
+      "case": "maximum-admissible-counts",
+      "decision": "AUTHORIZED",
+      "stages": {
+        "compile": {
+          "max_us": 769.4,
+          "n": 500,
+          "p50_us": 625.1,
+          "p95_us": 679.4
+        },
+        "execute": {
+          "max_us": 1608.3,
+          "n": 500,
+          "p50_us": 647.9,
+          "p95_us": 696.4
+        },
+        "verify": {
+          "max_us": 2810.8,
+          "n": 500,
+          "p50_us": 2188.1,
+          "p95_us": 2342.7
+        }
+      }
+    }
+  ],
+  "environment": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "peak_resident_set_kib": 18408,
+  "scope": "sandbox measurement only; not native macOS ARM64 qualification"
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "semantic-compilation.math-registry/1",
+  "contract": "aqc-math-confusion/1.0.0",
+  "limits": {
+    "max_document_bytes": 262144,
+    "max_input_value": 2251799813685247,
+    "max_intermediate_bits": 256,
+    "max_decimal_places": 12,
+    "max_metrics": 8,
+    "max_operations": 32
+  },
+  "rounding_policies": [
+    "HALF_EVEN",
+    "HALF_UP",
+    "TRUNCATE"
+  ],
+  "units": {
+    "FRACTION": 1,
+    "PERCENT": 100
+  },
+  "cells": [
+    {
+      "name": "TP",
+      "operand_type": "TRUE_POSITIVE"
+    },
+    {
+      "name": "FN",
+      "operand_type": "FALSE_NEGATIVE"
+    },
+    {
+      "name": "TN",
+      "operand_type": "TRUE_NEGATIVE"
+    },
+    {
+      "name": "FP",
+      "operand_type": "FALSE_POSITIVE"
+    }
+  ],
+  "formulas": [
+    {
+      "formula_id": "CM.SUM.ACTUAL_POSITIVE.v1",
+      "kind": "SUM",
+      "arguments": [
+        "TRUE_POSITIVE",
+        "FALSE_NEGATIVE"
+      ],
+      "output_type": "ACTUAL_POSITIVE",
+      "rendering": "ActualPositive = TP + FN"
+    },
+    {
+      "formula_id": "CM.SUM.ACTUAL_NEGATIVE.v1",
+      "kind": "SUM",
+      "arguments": [
+        "TRUE_NEGATIVE",
+        "FALSE_POSITIVE"
+      ],
+      "output_type": "ACTUAL_NEGATIVE",
+      "rendering": "ActualNegative = TN + FP"
+    },
+    {
+      "formula_id": "CM.SUM.PREDICTED_POSITIVE.v1",
+      "kind": "SUM",
+      "arguments": [
+        "TRUE_POSITIVE",
+        "FALSE_POSITIVE"
+      ],
+      "output_type": "PREDICTED_POSITIVE",
+      "rendering": "PredictedPositive = TP + FP"
+    },
+    {
+      "formula_id": "CM.SUM.PREDICTED_NEGATIVE.v1",
+      "kind": "SUM",
+      "arguments": [
+        "TRUE_NEGATIVE",
+        "FALSE_NEGATIVE"
+      ],
+      "output_type": "PREDICTED_NEGATIVE",
+      "rendering": "PredictedNegative = TN + FN"
+    },
+    {
+      "formula_id": "CM.SUM.CORRECT.v1",
+      "kind": "SUM",
+      "arguments": [
+        "TRUE_POSITIVE",
+        "TRUE_NEGATIVE"
+      ],
+      "output_type": "CORRECT",
+      "rendering": "Correct = TP + TN"
+    },
+    {
+      "formula_id": "CM.SUM.TOTAL.v1",
+      "kind": "SUM",
+      "arguments": [
+        "TRUE_POSITIVE",
+        "FALSE_NEGATIVE",
+        "TRUE_NEGATIVE",
+        "FALSE_POSITIVE"
+      ],
+      "output_type": "TOTAL",
+      "rendering": "Total = TP + FN + TN + FP"
+    },
+    {
+      "formula_id": "CM.METRIC.SENSITIVITY.v1",
+      "kind": "RATIO",
+      "metric": "SENSITIVITY",
+      "numerator_type": "TRUE_POSITIVE",
+      "denominator_type": "ACTUAL_POSITIVE",
+      "output_type": "RATIONAL",
+      "rendering": "Sensitivity = TP / (TP + FN)"
+    },
+    {
+      "formula_id": "CM.METRIC.SPECIFICITY.v1",
+      "kind": "RATIO",
+      "metric": "SPECIFICITY",
+      "numerator_type": "TRUE_NEGATIVE",
+      "denominator_type": "ACTUAL_NEGATIVE",
+      "output_type": "RATIONAL",
+      "rendering": "Specificity = TN / (TN + FP)"
+    },
+    {
+      "formula_id": "CM.METRIC.PPV.v1",
+      "kind": "RATIO",
+      "metric": "PPV",
+      "numerator_type": "TRUE_POSITIVE",
+      "denominator_type": "PREDICTED_POSITIVE",
+      "output_type": "RATIONAL",
+      "rendering": "Positive predictive value = TP / (TP + FP)"
+    },
+    {
+      "formula_id": "CM.METRIC.NPV.v1",
+      "kind": "RATIO",
+      "metric": "NPV",
+      "numerator_type": "TRUE_NEGATIVE",
+      "denominator_type": "PREDICTED_NEGATIVE",
+      "output_type": "RATIONAL",
+      "rendering": "Negative predictive value = TN / (TN + FN)"
+    },
+    {
+      "formula_id": "CM.METRIC.ACCURACY.v1",
+      "kind": "RATIO",
+      "metric": "ACCURACY",
+      "numerator_type": "CORRECT",
+      "denominator_type": "TOTAL",
+      "output_type": "RATIONAL",
+      "rendering": "Accuracy = (TP + TN) / (TP + FN + TN + FP)"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+$ python3 -B -m semantic_math_compile --request /home/claude/work/cli-dtM7/request-a.json --out-dir /home/claude/work/cli-dtM7/a
+{"spec_digest":"dca69ecee272987c1de38158d0dc737b0b20645a2576e5e64ab9b17e79bffe89","status":"accepted"}
+[exit 0]
+$ python3 -B -m exact_math_execution execute --spec /home/claude/work/cli-dtM7/a/spec.json --out /home/claude/work/cli-dtM7/a/report.json
+{"report_digest":"d79369a3f6bc9ae8d34ab31987dc305413677417fce572bd060e575e32226499","status":"executed"}
+[exit 0]
+$ python3 -B -m independent_math_verifier verify --source /home/claude/work/cli-dtM7/a/source-record.json --spec /home/claude/work/cli-dtM7/a/spec.json --report /home/claude/work/cli-dtM7/a/report.json --out /home/claude/work/cli-dtM7/a/record.json
+{"decision":"AUTHORIZED","failures":0,"status":"verified"}
+[exit 0]
+states: ['VERIFIED_EXACT', 'VERIFIED_EXACT', 'VERIFIED_EXACT', 'VERIFIED_EXACT', 'VERIFIED_EXACT']
+$ python3 -B -m independent_math_verifier verify --source /home/claude/work/cli-dtM7/a/source-record.json --spec /home/claude/work/cli-dtM7/a/spec.json --report /home/claude/work/cli-dtM7/a/report-tampered.json --out /home/claude/work/cli-dtM7/a/record-tampered.json
+{"decision":"BLOCKED","failures":1,"status":"verified"}
+[exit 3]
+$ python3 -B -m independent_math_verifier verify-claims --source /home/claude/work/cli-dtM7/a/source-record.json --claims /home/claude/work/cli-dtM7/a/claims-observed-a.json --out /home/claude/work/cli-dtM7/a/claim-record.json
+{"decision":"BLOCKED","failures":3,"status":"verified"}
+[exit 3]
+$ python3 -B -m semantic_math_compile --request /home/claude/work/cli-dtM7/request-a.json --out-dir /home/claude/work/cli-dtM7/a-again
+{"spec_digest":"dca69ecee272987c1de38158d0dc737b0b20645a2576e5e64ab9b17e79bffe89","status":"accepted"}
+[exit 0]
+spec replay: byte-identical
+$ python3 -B -m semantic_math_compile --request /home/claude/work/cli-dtM7/request-bad.json --out-dir /home/claude/work/cli-dtM7/bad
+{"code":"DENOMINATOR_SUBSTITUTION","detail":"PPV","status":"rejected"}
+[exit 2]

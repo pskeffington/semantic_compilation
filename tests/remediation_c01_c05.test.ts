@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { compileQuery } from "../src/compiler/pipeline.js";
 import { evaluateSourceCoverage } from "../src/compiler/semantic/coverage.js";
-import { SchemaRegistry } from "../src/schema/validator.js";
+import { loadSchemaDirectory } from "../src/schema/validator.js";
 
 const SINGLE_LINE =
   "A diagnostic study reports 90 true positives, 10 false negatives, 180 true negatives and 20 false positives. Calculate sensitivity, specificity, positive predictive value, negative predictive value and diagnostic accuracy. Show each formula.";
@@ -13,10 +13,10 @@ const MULTILINE_LF =
 const MULTILINE_CRLF = MULTILINE_LF.replace(/\n/g, "\r\n");
 
 test("C01/C02: single-line, multiline LF, and multiline CRLF preserve all 5 metrics, 4 inputs, and formula dependency", async () => {
-  const registry = SchemaRegistry.load();
-  const single = compileQuery({ rawQuery: SINGLE_LINE }, registry);
-  const multiLf = compileQuery({ rawQuery: MULTILINE_LF }, registry);
-  const multiCrlf = compileQuery({ rawQuery: MULTILINE_CRLF }, registry);
+  const registry = loadSchemaDirectory("schemas");
+  const single = compileQuery({ text: SINGLE_LINE }, registry);
+  const multiLf = compileQuery({ text: MULTILINE_LF }, registry);
+  const multiCrlf = compileQuery({ text: MULTILINE_CRLF }, registry);
 
   for (const [label, pkg] of [
     ["single-line", single],
@@ -64,8 +64,8 @@ test("C01/C02: single-line, multiline LF, and multiline CRLF preserve all 5 metr
 });
 
 test("C02/C03: standalone referential instruction without preceding objective fails closed", async () => {
-  const registry = SchemaRegistry.load();
-  const pkg = compileQuery({ rawQuery: "Show each formula." }, registry);
+  const registry = loadSchemaDirectory("schemas");
+  const pkg = compileQuery({ text: "Show each formula." }, registry);
   assert.notEqual(pkg.state, "sealed", "unresolved referential instruction must not seal");
   const cov = evaluateSourceCoverage(pkg);
   assert.equal(cov.mechanically_verified, false);
@@ -73,10 +73,10 @@ test("C02/C03: standalone referential instruction without preceding objective fa
 });
 
 test("C01: markdown code blocks and tables preserve internal boundaries", async () => {
-  const registry = await getSchemaRegistry();
+  const registry = loadSchemaDirectory("schemas");
   const query =
     "Analyze the following table:\n| Metric | Value |\n| --- | --- |\n| TP | 90 |\n\nCalculate sensitivity.";
-  const pkg = await compileQuery({ rawQuery: query, registry });
+  const pkg = compileQuery({ text: query }, registry);
   assert.equal(pkg.state, "sealed");
   assert.ok(pkg.tasks.some((t) => t.objective.includes("Calculate sensitivity")));
 });
