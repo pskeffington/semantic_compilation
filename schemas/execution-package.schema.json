@@ -32,7 +32,7 @@
       "type": "object",
       "properties": {
         "name": {
-          "const": "atomic-query-compiler"
+          "const": "semantic_compilation"
         },
         "version": {
           "type": "string"
