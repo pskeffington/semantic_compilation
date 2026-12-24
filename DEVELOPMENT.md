@@ -9,3 +9,5 @@ Claude workflow: supplied sanitized archive only; inspect imports and contracts;
 Initial parallel work: M00 recovery by repository workflow; Claude candidate development for M02/M04, with integration blocked until M01. No scheduling, adaptive policy learning or final release authority in P01. No Codex dependency.
 
 Every handoff includes baseline identifier, changed paths, commands, test outcomes, limitations, SHA-256 manifest and next pass. Native Apple Intelligence experiments require actual target hardware and are not simulated acceptance.
+
+Current platform priority (2026-12-24): macOS ARM64 and Apple Intelligence. Run native compiler and FM Chat regression tests on Apple hardware. Defer Linux qualification without deleting existing tests or evidence. A05 is an isolated research integration, not a release gate waiver.
