@@ -1,0 +1,25 @@
+{
+  "package_sha256": "8d4598ed2daba5c2258a19e38df55efcad8a8be5e997ab0d7bd1391d4619db3d",
+  "package_integrity_verified": true,
+  "model": "system",
+  "tasks_completed": 1,
+  "results": {
+    "task-001": {
+      "response": "{\"findings\":[\"The integer square root of 104729 is 1023.\"],\"method\":\"Integer square root calculation using direct computation\",\"assumptions\":[],\"limitations\":[],\"uncertainty\":\"No uncertainty in direct computation for this integer value\",\"constraint_report\":[{\"constraint_id\":\"C1\",\"note\":\"Output must validate against output_schema\", \"satisfied\":true}]}",
+      "seconds": 2.6858805830124766,
+      "usage": {
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 81,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 626,
+        "total_tokens": 707
+      },
+      "verified": false
+    }
+  },
+  "status": "EXECUTED_UNVERIFIED"
+}

@@ -1,0 +1,25 @@
+{
+  "package_sha256": "11802f6e768c908d11683f4a9d6b06368e9032c8a99d7fa7f647ed8318624415",
+  "package_integrity_verified": true,
+  "model": "system",
+  "tasks_completed": 1,
+  "results": {
+    "task-001": {
+      "response": "{\"findings\":[\"104729 mod 17 = 12967\"],\"method\":\"Modular arithmetic using integer division\",\"assumptions\":[],\"limitations\":[],\"uncertainty\":\"Exact result based on standard modulo operation\",\"constraint_report\":[{\"constraint_id\":\"mod_result\",\"satisfied\":true}]}",
+      "seconds": 2.8707779590040445,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 620,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 691,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "verified": false
+    }
+  },
+  "status": "EXECUTED_UNVERIFIED"
+}
