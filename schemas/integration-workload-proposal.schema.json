@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/integration-workload-proposal.schema.json",
+  "title": "AegisMesh WorkloadProposal (provisional)",
+  "description": "Provisional AQC-defined integration contract; upstream field definitions are not established.",
+  "type": "object",
+  "properties": {
+    "api_version": {
+      "const": "aegismesh.types/provisional-0"
+    },
+    "kind": {
+      "const": "WorkloadProposal"
+    },
+    "provisional": {
+      "const": true
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "proposal_id": {
+          "type": "string"
+        },
+        "query_id": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/query_id"
+        },
+        "package_id": {
+          "type": "string"
+        },
+        "package_sha256": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "compiler_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "query_id",
+        "package_id",
+        "package_sha256",
+        "origin",
+        "compiler_version"
+      ],
+      "additionalProperties": false
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "const": "proposed"
+        },
+        "requires_authorization": {
+          "const": true
+        },
+        "policy_evaluation": {
+          "const": "pending"
+        },
+        "reservation": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "state",
+        "requires_authorization",
+        "policy_evaluation",
+        "reservation"
+      ],
+      "additionalProperties": false
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "task_ref": {
+                "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+              },
+              "objective": {
+                "type": "string"
+              },
+              "capability_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "advisory_resources": {
+                "type": "object",
+                "properties": {
+                  "input_tokens": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "output_tokens": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "memory_bytes": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "gpu_required": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "basis": {
+                    "const": "estimated"
+                  }
+                },
+                "required": [
+                  "input_tokens",
+                  "output_tokens",
+                  "memory_bytes",
+                  "gpu_required",
+                  "basis"
+                ],
+                "additionalProperties": false
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+                }
+              }
+            },
+            "required": [
+              "task_ref",
+              "objective",
+              "capability_requirements",
+              "advisory_resources",
+              "depends_on"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "topological_order": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+          }
+        },
+        "parallel_groups": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+            }
+          }
+        }
+      },
+      "required": [
+        "tasks",
+        "topological_order",
+        "parallel_groups"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "api_version",
+    "kind",
+    "provisional",
+    "metadata",
+    "authority",
+    "spec"
+  ],
+  "additionalProperties": false
+}

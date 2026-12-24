@@ -1,0 +1,15 @@
+{
+  "fixture_version": 1,
+  "origin": "AQC synthetic contract fixture",
+  "upstream": "pskeffington/aegis_mesh",
+  "revision": "cdefeedd2c3b21c79f4075f3268aeb4400d10990fd6333f28394d9d9257d4ac8",
+  "text": "Analyze the data. Then summarize the results.",
+  "authority": {"state":"proposed","requires_authorization":true,"policy_evaluation":"pending","reservation":null},
+  "delegation": {"max_depth":1,"independent_review_required":true},
+  "review": {"independent":true,"reviewer_must_differ_from_executor":true},
+  "groups": [["task-001"],["task-002"]],
+  "edges": [{"from":"task-001","to":"task-002","kind":"explicit_order"}],
+  "required": ["structured_output"],
+  "preferred": ["long_form_reasoning"],
+  "capability_status": {"structured_output":"supported","long_form_reasoning":"unverified"}
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/integration-capability-request.schema.json",
+  "title": "AI Router capability request (provisional)",
+  "description": "Provisional AQC-defined integration contract; upstream field definitions are not established.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "ai-router.capability-request/provisional-0"
+    },
+    "provisional": {
+      "const": true
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preferred_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "model_profile_hint": {
+      "type": "string"
+    },
+    "output_contract_mode": {
+      "enum": [
+        "provider_enforced",
+        "prompt_embedded"
+      ]
+    },
+    "context_estimate_tokens": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "const": "estimated"
+        }
+      },
+      "required": [
+        "value",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "gpu_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "dispatch_authority": {
+      "const": "none"
+    },
+    "capability_status": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "supported",
+          "unsupported",
+          "unverified",
+          "temporarily_unavailable"
+        ]
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "provisional",
+    "request_id",
+    "task_id",
+    "required_capabilities",
+    "preferred_capabilities",
+    "model_profile_hint",
+    "output_contract_mode",
+    "context_estimate_tokens",
+    "gpu_required",
+    "dispatch_authority",
+    "capability_status"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/integration-workforce-graph.schema.json",
+  "title": "AegisMesh Workforce task graph (provisional)",
+  "description": "Provisional AQC-defined integration contract; upstream field definitions are not established.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "aegismesh.workforce.task-graph/provisional-0"
+    },
+    "provisional": {
+      "const": true
+    },
+    "graph_id": {
+      "type": "string"
+    },
+    "package_sha256": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "delegation": {
+      "type": "object",
+      "properties": {
+        "max_depth": {
+          "const": 1
+        },
+        "independent_review_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "max_depth",
+        "independent_review_required"
+      ],
+      "additionalProperties": false
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_required": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output_schema": {
+            "type": "object"
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "independent": {
+                "const": true
+              },
+              "reviewer_must_differ_from_executor": {
+                "const": true
+              }
+            },
+            "required": [
+              "independent",
+              "reviewer_must_differ_from_executor"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "node_id",
+          "objective",
+          "acceptance_criteria",
+          "evidence_required",
+          "output_schema",
+          "review"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+          },
+          "to": {
+            "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+          },
+          "kind": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "execution_groups": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+        }
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "provisional",
+    "graph_id",
+    "package_sha256",
+    "delegation",
+    "nodes",
+    "edges",
+    "execution_groups"
+  ],
+  "additionalProperties": false
+}

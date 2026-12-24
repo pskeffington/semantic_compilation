@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/compile-request.schema.json",
+  "title": "POST /v1/queries/{id}/compile request",
+  "type": "object",
+  "properties": {
+    "optimization_profile": {
+      "enum": [
+        "balanced",
+        "minimum_tokens",
+        "maximum_fidelity",
+        "maximum_parallelization",
+        "scientific_research",
+        "software_engineering",
+        "formal_verification"
+      ]
+    },
+    "model_profile": {
+      "enum": [
+        "claude",
+        "gpt",
+        "gemini",
+        "qwen",
+        "deepseek",
+        "local_generic",
+        "openai_compatible"
+      ]
+    },
+    "semantic_provider": {
+      "enum": [
+        "deterministic",
+        "openai_compatible"
+      ]
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

@@ -1,0 +1,1581 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Atomic Query Compiler API",
+    "version": "0.1.0",
+    "description": "Provisional AQC-owned API. Compiles natural-language queries into atomic, validated execution packages. Packages are proposed workloads only and confer no execution, scheduling, reservation, or authorization authority.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Standalone default"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Liveness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Service is alive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "service",
+                    "version"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "operationId": "getReady",
+        "summary": "Readiness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Ready (503 when not ready)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "ready",
+                        "not_ready"
+                      ]
+                    },
+                    "checks": {
+                      "type": "object"
+                    },
+                    "migrations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "checks"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "Capabilities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Profiles, model capability classifications, adapters, limits, verification boundary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "service",
+                    "model_profiles",
+                    "limits"
+                  ],
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "model_profiles": {
+                      "type": "object"
+                    },
+                    "limits": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries": {
+      "get": {
+        "operationId": "listQueries",
+        "summary": "Compilation history (provisional extension)",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recent queries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "queries"
+                  ],
+                  "properties": {
+                    "queries": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createQuery",
+        "summary": "Submit a query (content-addressed, idempotent)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "https://aqc.local/schemas/query-create-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "query",
+                    "created"
+                  ],
+                  "properties": {
+                    "query": {
+                      "type": "object"
+                    },
+                    "created": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "query",
+                    "created"
+                  ],
+                  "properties": {
+                    "query": {
+                      "type": "object"
+                    },
+                    "created": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}": {
+      "get": {
+        "operationId": "getQuery",
+        "summary": "Query record with compilation history",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Query and history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "query",
+                    "compilations"
+                  ],
+                  "properties": {
+                    "query": {
+                      "type": "object"
+                    },
+                    "compilations": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/compile": {
+      "post": {
+        "operationId": "compileQuery",
+        "summary": "Compile the query",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "https://aqc.local/schemas/compile-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compilation summary and execution package",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "compilation": {
+                      "type": "object"
+                    },
+                    "package": {
+                      "$ref": "https://aqc.local/schemas/execution-package.schema.json"
+                    }
+                  },
+                  "required": [
+                    "compilation",
+                    "package"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/objects": {
+      "get": {
+        "operationId": "getObjects",
+        "summary": "Intermediate representation objects",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "IR, capabilities, estimates, provenance, optimization records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ir",
+                    "provenance",
+                    "optimization_records"
+                  ],
+                  "properties": {
+                    "ir": {
+                      "type": "object"
+                    },
+                    "provenance": {
+                      "type": "array"
+                    },
+                    "optimization_records": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/tasks": {
+      "get": {
+        "operationId": "getTasks",
+        "summary": "Atomic tasks and compiled prompts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tasks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "tasks",
+                    "compiled_prompts"
+                  ],
+                  "properties": {
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "https://aqc.local/schemas/atomic-task.schema.json"
+                      }
+                    },
+                    "compiled_prompts": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "https://aqc.local/schemas/compiled-query.schema.json"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/graph": {
+      "get": {
+        "operationId": "getGraph",
+        "summary": "Dependency graph",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nodes, edges, topological order, parallel groups",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "nodes",
+                    "edges",
+                    "topological_order",
+                    "parallel_groups"
+                  ],
+                  "properties": {
+                    "nodes": {
+                      "type": "array"
+                    },
+                    "edges": {
+                      "type": "array"
+                    },
+                    "topological_order": {
+                      "type": "array"
+                    },
+                    "parallel_groups": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/validation": {
+      "get": {
+        "operationId": "getValidation",
+        "summary": "Validation results",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structural, schema, and semantic evaluation with integrity verification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "state",
+                    "validation",
+                    "integrity"
+                  ],
+                  "properties": {
+                    "state": {
+                      "type": "string"
+                    },
+                    "validation": {
+                      "type": "array"
+                    },
+                    "integrity": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/export": {
+      "get": {
+        "operationId": "exportPackage",
+        "summary": "Export latest package",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "json",
+                "markdown",
+                "integration"
+              ]
+            }
+          },
+          {
+            "name": "revision",
+            "schema": {
+              "type": "string",
+              "pattern": "^cmp-[0-9a-f]{16}$"
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Package (json: RFC 8785 canonical), markdown report, or integration bundle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "$ref": "https://aqc.local/schemas/execution-package.schema.json"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "aegismesh_workload",
+                        "workforce_task_graph",
+                        "core_submission",
+                        "ai_router_requests",
+                        "qwen_requests",
+                        "mcp_tools"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/validate": {
+      "post": {
+        "operationId": "validateQuery",
+        "summary": "Revalidate; with task_overrides, apply edits, reset validation, recompile and revalidate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "https://aqc.local/schemas/validate-request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Revalidation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "query_id",
+                    "valid",
+                    "revalidated",
+                    "recompiled"
+                  ],
+                  "properties": {
+                    "query_id": {
+                      "type": "string"
+                    },
+                    "valid": {
+                      "type": "boolean"
+                    },
+                    "revalidated": {
+                      "type": "boolean"
+                    },
+                    "recompiled": {
+                      "type": "boolean"
+                    },
+                    "package": {
+                      "$ref": "https://aqc.local/schemas/execution-package.schema.json"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "summary": "This document",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "openapi",
+                    "paths"
+                  ],
+                  "properties": {
+                    "openapi": {
+                      "type": "string"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queries/{id}/review": {
+      "get": {
+        "operationId": "reviewCompilation",
+        "summary": "Compile the query",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^query-[0-9a-f]{16}$"
+            }
+          },
+          {
+            "name": "revision",
+            "schema": {
+              "type": "string",
+              "pattern": "^cmp-[0-9a-f]{16}$"
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified review snapshot, including blocking diagnostics for invalid packages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "compilation": {
+                      "type": "object"
+                    },
+                    "package": {
+                      "$ref": "https://aqc.local/schemas/execution-package.schema.json"
+                    },
+                    "integrity_verified": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "compilation",
+                    "package",
+                    "integrity_verified"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aqc.local/schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

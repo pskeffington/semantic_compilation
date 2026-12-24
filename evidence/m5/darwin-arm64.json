@@ -1,0 +1,279 @@
+{
+  "corpusHash": "fe361dd24b0d0da8a015b70cb48e9515ab77d3abdd8c7c6c5c03d865574d6181",
+  "rubricHash": "12737eb42fe3ebda2feb7dbd1f34b91781dd86d61e067d391661d2ca595536e4",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v24.24.0",
+  "revision": "7e5e9fe497e832bdeff13ab52cfb856aaaa92d87",
+  "encodings": [
+    "cl100k_base",
+    "o200k_base"
+  ],
+  "tokenizer": "js-tiktoken@1.0.21",
+  "estimate": "chars_div_4_v1",
+  "rounds": 5,
+  "pass": true,
+  "summary": [
+    {
+      "mode": "raw",
+      "p50ms": 0.0021,
+      "p95ms": 0.0052,
+      "peakRssMiB": 53.92,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 764,
+          "tokens": [
+            583,
+            585
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 764,
+          "tokens": [
+            583,
+            585
+          ]
+        }
+      ],
+      "status": "reference",
+      "failures": [],
+      "qualityPassed": null,
+      "minSavingWithoutLongPct": null,
+      "minSavingPct": null
+    },
+    {
+      "mode": "decomposition",
+      "p50ms": 5.5105,
+      "p95ms": 20.2108,
+      "peakRssMiB": 123.92,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 16718,
+          "tokens": [
+            14625,
+            14539
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 16556,
+          "tokens": [
+            14409,
+            14321
+          ]
+        }
+      ],
+      "status": "control",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": null,
+      "minSavingPct": null
+    },
+    {
+      "mode": "balanced",
+      "p50ms": 5.5723,
+      "p95ms": 19.3049,
+      "peakRssMiB": 129.84,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 15490,
+          "tokens": [
+            13765,
+            13679
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 15330,
+          "tokens": [
+            13549,
+            13461
+          ]
+        }
+      ],
+      "status": "accepted",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": 0,
+      "minSavingPct": 5.88
+    },
+    {
+      "mode": "minimum_tokens",
+      "p50ms": 5.6718,
+      "p95ms": 20.1917,
+      "peakRssMiB": 126.02,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 15313,
+          "tokens": [
+            13612,
+            13537
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 15155,
+          "tokens": [
+            13396,
+            13319
+          ]
+        }
+      ],
+      "status": "accepted",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": 1.181,
+      "minSavingPct": 6.892
+    },
+    {
+      "mode": "maximum_fidelity",
+      "p50ms": 5.8911,
+      "p95ms": 19.9552,
+      "peakRssMiB": 124.19,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 16065,
+          "tokens": [
+            14205,
+            14119
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 15908,
+          "tokens": [
+            13989,
+            13901
+          ]
+        }
+      ],
+      "status": "accepted",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": -3.641,
+      "minSavingPct": 2.872
+    },
+    {
+      "mode": "maximum_parallelization",
+      "p50ms": 5.6175,
+      "p95ms": 19.0602,
+      "peakRssMiB": 124.81,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 15490,
+          "tokens": [
+            13765,
+            13679
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 15330,
+          "tokens": [
+            13549,
+            13461
+          ]
+        }
+      ],
+      "status": "accepted",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": 0,
+      "minSavingPct": 5.88
+    },
+    {
+      "mode": "scientific_research",
+      "p50ms": 5.9186,
+      "p95ms": 19.9366,
+      "peakRssMiB": 134.09,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 17341,
+          "tokens": [
+            15173,
+            15109
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 17187,
+          "tokens": [
+            14957,
+            14891
+          ]
+        }
+      ],
+      "status": "no_gain",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": -11.834,
+      "minSavingPct": -3.98
+    },
+    {
+      "mode": "software_engineering",
+      "p50ms": 6.1039,
+      "p95ms": 20.5842,
+      "peakRssMiB": 128.08,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 16320,
+          "tokens": [
+            14315,
+            14229
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 16153,
+          "tokens": [
+            14099,
+            14011
+          ]
+        }
+      ],
+      "status": "accepted",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": -4.552,
+      "minSavingPct": 2.12
+    },
+    {
+      "mode": "formal_verification",
+      "p50ms": 5.879,
+      "p95ms": 20.8469,
+      "peakRssMiB": 122.22,
+      "totals": [
+        {
+          "renderer": "claude",
+          "estimated": 16923,
+          "tokens": [
+            14887,
+            14845
+          ]
+        },
+        {
+          "renderer": "gemini",
+          "estimated": 16766,
+          "tokens": [
+            14671,
+            14627
+          ]
+        }
+      ],
+      "status": "no_gain",
+      "failures": [],
+      "qualityPassed": 28,
+      "minSavingWithoutLongPct": -9.65,
+      "minSavingPct": -2.137
+    }
+  ]
+}

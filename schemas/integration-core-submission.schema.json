@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/integration-core-submission.schema.json",
+  "title": "AegisMesh Core workload proposal submission (provisional)",
+  "description": "Provisional AQC-defined integration contract; upstream field definitions are not established.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "aegismesh.core.workload-proposal/provisional-0"
+    },
+    "provisional": {
+      "const": true
+    },
+    "submission_kind": {
+      "const": "proposal"
+    },
+    "idempotency_key": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "requested_state": {
+      "const": "pending_authorization"
+    },
+    "package_ref": {
+      "type": "object",
+      "properties": {
+        "package_id": {
+          "type": "string"
+        },
+        "package_sha256": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+        },
+        "canonicalization": {
+          "const": "RFC8785"
+        },
+        "hash_algorithm": {
+          "const": "SHA-256"
+        }
+      },
+      "required": [
+        "package_id",
+        "package_sha256",
+        "canonicalization",
+        "hash_algorithm"
+      ],
+      "additionalProperties": false
+    },
+    "workload": {
+      "$ref": "https://aqc.local/schemas/integration-workload-proposal.schema.json"
+    },
+    "task_graph": {
+      "$ref": "https://aqc.local/schemas/integration-workforce-graph.schema.json"
+    }
+  },
+  "required": [
+    "contract",
+    "provisional",
+    "submission_kind",
+    "idempotency_key",
+    "requested_state",
+    "package_ref",
+    "workload",
+    "task_graph"
+  ],
+  "additionalProperties": false
+}

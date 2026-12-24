@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/validate-request.schema.json",
+  "title": "POST /v1/queries/{id}/validate request",
+  "type": "object",
+  "properties": {
+    "task_overrides": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+            },
+            "uniqueItems": true,
+            "maxItems": 200
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "base_compilation_id": {
+      "type": "string",
+      "pattern": "^cmp-[0-9a-f]{16}$"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

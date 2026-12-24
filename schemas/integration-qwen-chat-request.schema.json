@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/integration-qwen-chat-request.schema.json",
+  "title": "OpenAI-compatible chat request for Qwen (provisional)",
+  "description": "Provisional AQC-defined integration contract; upstream field definitions are not established.",
+  "type": "object",
+  "properties": {
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "system",
+              "user"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "max_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "response_format": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "aqc_task_id": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+        },
+        "aqc_package_sha256": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+        },
+        "structured_output_status": {
+          "const": "unverified"
+        }
+      },
+      "required": [
+        "aqc_task_id",
+        "aqc_package_sha256",
+        "structured_output_status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "model",
+    "messages",
+    "temperature",
+    "max_tokens",
+    "metadata"
+  ],
+  "additionalProperties": false
+}

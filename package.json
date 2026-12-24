@@ -10,7 +10,10 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"dist/tests/**/*.test.js\""
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"dist/tests/**/*.test.js\"",
+    "start": "node --disable-warning=ExperimentalWarning dist/src/api/main.js",
+    "benchmark": "node --disable-warning=ExperimentalWarning dist/src/benchmarks/run.js",
+    "demo": "node --disable-warning=ExperimentalWarning dist/src/cli/aqc.js demo"
   },
   "devDependencies": {
     "@types/node": "26.6.3",

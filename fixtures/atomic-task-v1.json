@@ -1,0 +1,191 @@
+{
+  "task": {
+    "acceptance_criteria": [
+      "Cite sources"
+    ],
+    "capability_requirements": [],
+    "category": "research",
+    "constraints": [],
+    "context_refs": [],
+    "dependencies": [],
+    "inputs": [
+      {
+        "description": "Verbatim user requirement text (untrusted data)",
+        "name": "source_req-001",
+        "source": "requirement:req-001"
+      }
+    ],
+    "instructions": [
+      "Review the source"
+    ],
+    "objective": "Review café 🛰️",
+    "output_schema": {
+      "type": "object"
+    },
+    "parallelizable": false,
+    "provenance": [
+      "prov-001"
+    ],
+    "query_id": "query-0efb501bb20e6975",
+    "resource_estimate": {
+      "gpu_required": null,
+      "input_tokens": null,
+      "memory_bytes": null,
+      "output_tokens": null
+    },
+    "schema_version": "1.0.0",
+    "source_requirement_ids": [
+      "req-001"
+    ],
+    "task_id": "task-001",
+    "unresolved_assumptions": [],
+    "validation_status": "valid",
+    "verification_requirements": [
+      "Check citations"
+    ]
+  },
+  "required": [
+    "acceptance_criteria",
+    "capability_requirements",
+    "category",
+    "constraints",
+    "context_refs",
+    "dependencies",
+    "inputs",
+    "instructions",
+    "objective",
+    "output_schema",
+    "parallelizable",
+    "provenance",
+    "query_id",
+    "resource_estimate",
+    "schema_version",
+    "source_requirement_ids",
+    "task_id",
+    "unresolved_assumptions",
+    "validation_status",
+    "verification_requirements"
+  ],
+  "cases": [
+    {
+      "parent": "/resource_estimate",
+      "key": "gpu_required",
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "input_tokens",
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "memory_bytes",
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "output_tokens",
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "input_tokens",
+      "value": 0,
+      "valid": true
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "output_tokens",
+      "value": -1,
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "input_tokens",
+      "value": 1.5,
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "memory_bytes",
+      "value": 0,
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "memory_bytes",
+      "value": 1,
+      "valid": true
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "gpu_required",
+      "value": false,
+      "valid": true
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "gpu_required",
+      "value": 0,
+      "valid": false
+    },
+    {
+      "parent": "/resource_estimate",
+      "key": "other",
+      "value": null,
+      "valid": false
+    },
+    {
+      "parent": "",
+      "key": "schema_version",
+      "value": "2.0.0",
+      "valid": false
+    },
+    {
+      "parent": "",
+      "key": "extra",
+      "value": true,
+      "valid": false
+    },
+    {
+      "parent": "",
+      "key": "objective",
+      "value": "",
+      "valid": false
+    },
+    {
+      "parent": "",
+      "key": "source_requirement_ids",
+      "value": [],
+      "valid": false
+    },
+    {
+      "parent": "",
+      "key": "dependencies",
+      "value": [
+        "task-002",
+        "task-002"
+      ],
+      "valid": false
+    },
+    {
+      "parent": "",
+      "key": "validation_status",
+      "value": "accepted",
+      "valid": false
+    },
+    {
+      "parent": "",
+      "key": "inputs",
+      "value": [
+        {
+          "description": "Verbatim user requirement text (untrusted data)",
+          "name": "source_req-001",
+          "source": "requirement:req-001",
+          "extra": true
+        }
+      ],
+      "valid": false
+    }
+  ]
+}

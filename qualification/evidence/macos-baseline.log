@@ -1,0 +1,56 @@
+Thu Dec 24 08:17:24 UTC 2026
+Darwin arm64
+v26.10.0
+11.19.1
+1e87e711d894096399c0fbebbe2a03f269301d42
+
+added 5 packages, and audited 6 packages in 602ms
+
+1 package is looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> semantic-compilation@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> semantic-compilation@0.1.0 test
+> node --disable-warning=ExperimentalWarning --test --test-reporter=spec "dist/tests/**/*.test.js"
+
+✔ offline compilation and projection preserve controller-only authority (30.424875ms)
+✔ invalid, stale and internally inconsistent packages are rejected (20.1885ms)
+✔ mock checks expected content before deduplication and never authorizes (82.948ms)
+✔ only confirmed non-delivery permits a bounded retry of identical bytes (0.359583ms)
+✔ rubric rejects losses even after recomputing package integrity (163.537ms)
+✔ decomposition retains repeated context and has a distinct identity (53.871791ms)
+✔ P04 proposal invariants survive every profile and renderer (1189.1535ms)
+✔ all 1024 ordered five-node DAGs match independent edge deletion searches (28.624667ms)
+✔ edge identity handles embedded separators and rejects invalid DAGs (0.273916ms)
+✔ a report retains both inputs when one producer consumes the other (0.913541ms)
+✔ AtomicTaskContractV1 shares required keys and raw mutations with Rust (4.55375ms)
+✔ quoted commands remain data, Unicode offsets and deterministic replay survive (70.820708ms)
+✔ independent enumerations split, comparisons stay intact (32.97975ms)
+✔ unresolved and contradictory requests cannot seal, injected commands stay quarantined (25.307792ms)
+✔ edited dependencies rebuild inputs, instructions and levels before rendering (23.380042ms)
+✔ invalid graphs and corrupted IR fail closed (17.96275ms)
+✔ provider segmentation cannot drop a constraint or a requirement (6.240917ms)
+✔ v1 schema and referenced definitions remain frozen (0.187083ms)
+✔ SQLite survives restart, rejects stale writes and exports the selected revision (188.532875ms)
+✔ canonical promotion fixture binds both measurements and scopes constraints (64.344167ms)
+✔ query creation requires nonempty text and rejects unknown fields (4.417458ms)
+✔ canonical UTF-8 and digest vectors agree with independent Rust checks (1.440416ms)
+✔ invalid schemas and inherited object properties fail closed (0.3195ms)
+✔ each profile confines edited instructions and embedded delimiters to JSON data (66.862458ms)
+✔ cumulative input, output, count and graph limits (45.496334ms)
+✔ provider response body is bounded before parsing (1.373208ms)
+✔ edits revalidate descendants and invalidate previous digests (11.089208ms)
+✔ API contracts, tamper rejection, and metadata-only logging (55.500917ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1564.462583

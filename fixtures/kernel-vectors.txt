@@ -1,0 +1,13 @@
+empty|||ok:
+single|a||ok:a
+linear|a b c|a>b b>c|ok:a|b|c
+diamond|a b c d|a>b a>c b>d c>d|ok:a|b,c|d
+independent|c a b||ok:a,b,c
+fan_in|a b c d|a>d b>d c>d|ok:a,b,c|d
+two_chains|a b c d|a>b c>d|ok:a,c|b,d
+cycle_two|a b|a>b b>a|err:cycle
+cycle_three|a b c d|a>b b>c c>a c>d|err:cycle
+self_loop|a|a>a|err:self_loop
+dangling|a b|a>z|err:dangling_reference
+duplicate_node|a a||err:duplicate_node
+duplicate_edge|a b|a>b a>b|err:duplicate_edge

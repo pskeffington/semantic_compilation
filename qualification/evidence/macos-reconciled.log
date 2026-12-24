@@ -1,0 +1,86 @@
+Thu Dec 24 08:19:56 UTC 2026
+Darwin arm64
+v26.10.0
+11.19.1
+rustc 1.85.1 (4eb161250 2025-03-15)
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+1e87e711d894096399c0fbebbe2a03f269301d42
+
+added 5 packages, and audited 6 packages in 572ms
+
+1 package is looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> semantic-compilation@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> semantic-compilation@0.1.0 test
+> node --disable-warning=ExperimentalWarning --test --test-reporter=spec "dist/tests/**/*.test.js"
+
+✔ offline compilation and projection preserve controller-only authority (13.991334ms)
+✔ invalid, stale and internally inconsistent packages are rejected (42.66225ms)
+✔ mock checks expected content before deduplication and never authorizes (84.11375ms)
+✔ only confirmed non-delivery permits a bounded retry of identical bytes (0.386583ms)
+✔ rubric rejects losses even after recomputing package integrity (144.181792ms)
+✔ decomposition retains repeated context and has a distinct identity (75.230375ms)
+✔ P04 proposal invariants survive every profile and renderer (1244.444584ms)
+✔ all 1024 ordered five-node DAGs match independent edge deletion searches (22.22925ms)
+✔ edge identity handles embedded separators and rejects invalid DAGs (0.292875ms)
+✔ a report retains both inputs when one producer consumes the other (0.675916ms)
+✔ AtomicTaskContractV1 shares required keys and raw mutations with Rust (3.298208ms)
+✔ quoted commands remain data, Unicode offsets and deterministic replay survive (53.698541ms)
+✔ independent enumerations split, comparisons stay intact (41.798083ms)
+✔ unresolved and contradictory requests cannot seal, injected commands stay quarantined (29.947917ms)
+✔ edited dependencies rebuild inputs, instructions and levels before rendering (27.746667ms)
+✔ invalid graphs and corrupted IR fail closed (11.676583ms)
+✔ provider segmentation cannot drop a constraint or a requirement (5.8575ms)
+✔ v1 schema and referenced definitions remain frozen (0.197084ms)
+✔ SQLite survives restart, rejects stale writes and exports the selected revision (190.456083ms)
+✔ canonical promotion fixture binds both measurements and scopes constraints (55.004208ms)
+✔ query creation requires nonempty text and rejects unknown fields (9.797583ms)
+✔ canonical UTF-8 and digest vectors agree with independent Rust checks (1.375375ms)
+✔ invalid schemas and inherited object properties fail closed (0.309875ms)
+✔ each profile confines edited instructions and embedded delimiters to JSON data (63.585125ms)
+✔ cumulative input, output, count and graph limits (45.565709ms)
+✔ provider response body is bounded before parsing (1.345792ms)
+✔ edits revalidate descendants and invalidate previous digests (11.477583ms)
+✔ API contracts, tamper rejection, and metadata-only logging (64.113791ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1643.105125
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running unittests src/lib.rs (verification/rust-kernel/target/debug/deps/aqc_kernel-1c1f97688dbde2f9)
+
+running 1 test
+test tests::shared_vectors_match ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contract.rs (verification/rust-kernel/target/debug/deps/contract-65dfe8f7607f9f87)
+
+running 1 test
+test atomic_task_contract_v1 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/digest.rs (verification/rust-kernel/target/debug/deps/digest-0c9d0de43eb0fc2a)
+
+running 1 test
+test digest_profile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests aqc_kernel
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

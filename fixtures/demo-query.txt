@@ -1,0 +1,8 @@
+We are analyzing a two-arm randomized controlled trial of a household water treatment intervention; the dataset is trial_data.csv with 2,400 participants and diarrhea incidence as the primary outcome.
+First, review the literature on chlorination trials published since 2015.
+Then clean trial_data.csv and fit a mixed-effects Poisson regression for diarrhea incidence with a random intercept for village.
+Write an R script that reproduces the analysis using tidyverse and lme4, and write unit tests for the cleaning functions.
+Finally, draft a results summary in APA 7 style.
+Report 95% confidence intervals for every effect estimate.
+Do not make causal claims beyond the intention-to-treat estimand.
+Keep the summary under 500 words.

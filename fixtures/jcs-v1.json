@@ -1,0 +1,32 @@
+[
+  {
+    "input": "{\"z\":0,\"a\":1}",
+    "canonical": "{\"a\":1,\"z\":0}",
+    "sha256": "b55af27c4bd5f02ebeca8f901b84d2940b22e7bea7230e4d06f275d903bfdd72",
+    "package": false
+  },
+  {
+    "input": "{\"𝄞\":1,\"€\":2,\"דּ\":3}",
+    "canonical": "{\"€\":2,\"𝄞\":1,\"דּ\":3}",
+    "sha256": "7914b787014ad0f5f645268b753df4579f14371165a57a5a84aa80c75e70570e",
+    "package": false
+  },
+  {
+    "input": "[1e-7,0.000001,-0,1.25,true,null]",
+    "canonical": "[1e-7,0.000001,0,1.25,true,null]",
+    "sha256": "0fa88451890204b4972d5b54f06bd4eaa9ab0ab429b4fcad0e9d1cf671d005f0",
+    "package": false
+  },
+  {
+    "input": "{\"text\":\"café\\n\\t𐀀\"}",
+    "canonical": "{\"text\":\"café\\n\\t𐀀\"}",
+    "sha256": "6a1959d95dbbf022e6c68081a2e238a06e48530298053e91bc0f6dce7e24932a",
+    "package": false
+  },
+  {
+    "input": "{\"tasks\":[\"task-001\"],\"integrity\":{\"package_sha256\":\"omitted\",\"hash_algorithm\":\"SHA-256\"}}",
+    "canonical": "{\"integrity\":{\"hash_algorithm\":\"SHA-256\"},\"tasks\":[\"task-001\"]}",
+    "sha256": "be6d31464c5265136b206f493212b6f3542a99f114fdea8651bed5d16e33b628",
+    "package": true
+  }
+]
