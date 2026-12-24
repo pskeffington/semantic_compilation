@@ -18,3 +18,5 @@ Active pass M00-P02: recover missing imports, schemas, lockfiles, fixtures and t
 M00-P02 batch: recover compiler codegen, optimization, inherited structural verification helpers, graph/schema tests and locked build configuration. Remaining: config paths and model profiles, referenced schemas/fixtures, import closure, clean build and regression execution. Inherited verification helpers are P01 structural checks, not independent P03 release authority.
 
 M00-P02 configuration batch: recover root locator and model profile data; adapt package identity and preserve legacy root override. Remaining: referenced schemas, fixtures, regression tests, import closure and clean build. Runtime qualification pending.
+
+M00-P02 semantic object schema batch: recovered 12 inherited schemas from pinned source ref. JSON parsing checked; reference closure, remaining schemas, fixtures and runtime qualification pending.

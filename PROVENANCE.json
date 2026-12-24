@@ -141,6 +141,78 @@
       "blob": "ba034f6065761d0958edd02d7bc30bf0b8b4169058af9d939595ce8dc76edfd7",
       "destination": "configs/model-profiles.json",
       "source_ref": "main"
+    },
+    {
+      "path": "schemas/ambiguity-object.schema.json",
+      "blob": "912730e04995455610f0ec6510451cfcb1227b96b135e3095f99d9e0349372f3",
+      "destination": "schemas/ambiguity-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/capability-requirement.schema.json",
+      "blob": "6f9b0b2627f4bf091269596312386b81ea4850fa11056f11d592a5d0adcfe172",
+      "destination": "schemas/capability-requirement.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/constraint-object.schema.json",
+      "blob": "0429351f74c6d560cc5b227fa1433956304c28e3f491904763331e9c6fcb093f",
+      "destination": "schemas/constraint-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/context-object.schema.json",
+      "blob": "f1aec2d79ba6e5b7d517949d64bf854a3e3b9af474487765d4584c4090c79a2f",
+      "destination": "schemas/context-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/dependency-object.schema.json",
+      "blob": "66fb4435e56da5fa384ab09428ea2e803c8d75671bced51314c41b987e0a715b",
+      "destination": "schemas/dependency-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/entity-object.schema.json",
+      "blob": "a4f695fd7a675cb5fdffd09f0896ea4ece471d2f0e904b55b05129c8edd6bb53",
+      "destination": "schemas/entity-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/intent-object.schema.json",
+      "blob": "ffec62f710ba15d4181b8624b635fb381c2b928f7169096e768894d07dee25bb",
+      "destination": "schemas/intent-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/query-object.schema.json",
+      "blob": "58196963f300bf62d421d0fe808311900648442c208475521dfc0a0272d59c9e",
+      "destination": "schemas/query-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/requirement-object.schema.json",
+      "blob": "2a7a3ba74c6b1475d2bdfddb4653de9b0ad3c7db21b88a62eff930e078c68084",
+      "destination": "schemas/requirement-object.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/resource-estimate.schema.json",
+      "blob": "430e1a54b58176abe8ba412edc783085da9c99fdf0a551eae9fc1e9de5d584cb",
+      "destination": "schemas/resource-estimate.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/provenance-record.schema.json",
+      "blob": "a191524a9b47f49b97dbd0bc30f1bb371ba007642a35f2ea032db140b17e7db6",
+      "destination": "schemas/provenance-record.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
+    },
+    {
+      "path": "schemas/validation-record.schema.json",
+      "blob": "dce938b3d56305f84cefe87c1af0a51b82e53b7d50830b9498a94944c3172b05",
+      "destination": "schemas/validation-record.schema.json",
+      "source_ref": "904820890985d83ca12a34a1de7999753b88e6d9031de213a0c5ddb14024e3a5"
     }
   ],
   "held": [],
