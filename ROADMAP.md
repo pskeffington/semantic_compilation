@@ -28,7 +28,7 @@ Maintainer decision: Linux qualification is DEFERRED and is not a prerequisite f
 | Pass | Deliverable | Status |
 |---|---|---|
 | A04 | FM Chat connectivity and sealed package diagnostic | Observed PASS; tracked-revision reproduction pending |
-| A05 | FM Chat → P01 → Apple system inference → response; preserve diagnostic mode | READY for isolated research development |
+| A05 | FM Chat → P01 → Apple system inference → response; preserve diagnostic mode | IN PROGRESS; opt-in mode implemented, native tests pending |
 | A06 | Capability-aware deterministic routing and independent result checks | NOT STARTED |
 | A07 | Frozen research-task benchmark: correctness, latency, context and reproducibility | NOT STARTED |
 
