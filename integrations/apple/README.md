@@ -13,7 +13,7 @@ npm run build
 mkdir -p integrations/apple
 ```
 
-Place the previously supplied demonstration gateway.py and adapter.py in integrations/apple/. These locally tested files are not yet tracked on main. Do not substitute an unrelated implementation and claim the same qualification.
+The demonstration gateway.py and adapter.py are tracked in integrations/apple/ as of commit [c880fce](https://github.com/pskeffington/semantic_compilation/commit/c880fce5d270e99c55babdda00d11dc7ac9b5ac7). Use the checked-out files.
 
 Start the gateway in a dedicated terminal:
 
@@ -55,4 +55,4 @@ Source: maintainer-supplied live terminal output, 2026-12-24. Exact local source
 
 ## Next pass
 
-Track the exact local gateway and adapter after sensitive-content review, record source hashes and native smoke tests, then implement functional inference and deterministic mathematical routing without removing diagnostic mode. Keep the gateway bound to loopback. No P02/P03 qualification or release authority is implied.
+The gateway and adapter are now tracked. Record native smoke tests against the tracked revision and confirm sensitive-content screening, then implement functional inference and deterministic mathematical routing without removing diagnostic mode. Keep the gateway bound to loopback. No P02/P03 qualification or release authority is implied.
