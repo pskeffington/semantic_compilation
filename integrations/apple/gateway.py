@@ -3,13 +3,28 @@
 import json
 import time
 import uuid
-import subprocess
+import argparse
 import tempfile
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = 'aqc-local'
+MODE = 'diagnostic'
+
+
+def answer_query(query):
+    if MODE == 'diagnostic':
+        return compile_query(query)
+    from adapter import execute
+    result = execute(query)
+    if result.get('status') != 'EXECUTED_UNVERIFIED' or result.get('package_integrity_verified') is not True:
+        raise RuntimeError('Unexpected execution status')
+    answers = ['Apple Intelligence research output — EXECUTED_UNVERIFIED',
+               'Package integrity verified; semantic correctness not verified.']
+    for task_id, item in result['results'].items():
+        answers.append(f'{task_id}:\n{item["response"]}')
+    return '\n\n'.join(answers)
 
 
 def compile_query(query):
@@ -45,7 +60,7 @@ class Gateway(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == '/health':
-            self.send_json(200, {'status': 'ok', 'mode': 'connectivity-demo'})
+            self.send_json(200, {'status': 'ok', 'mode': MODE})
         elif self.path == '/v1/models':
             self.send_json(200, {'object': 'list', 'data': [{'id': MODEL, 'object': 'model', 'created': 0, 'owned_by': 'local-aqc'}]})
         else:
@@ -68,10 +83,10 @@ class Gateway(BaseHTTPRequestHandler):
         except (ValueError, TypeError, KeyError, StopIteration, AttributeError):
             return self.send_json(400, {'error': {'message': 'Invalid text chat request'}})
         try:
-            answer = compile_query(query)
+            answer = answer_query(query)
         except Exception as exc:
             print('Compilation failed:', type(exc).__name__, flush=True)
-            return self.send_json(502, {'error': {'message': 'P01 compilation or integrity verification failed'}})
+            return self.send_json(502, {'error': {'message': 'Backend compilation, verification or inference failed'}})
         base = {'id': 'chatcmpl-' + uuid.uuid4().hex, 'created': int(time.time()), 'model': MODEL}
         if data.get('stream') is True:
             self.send_response(200)
@@ -88,5 +103,8 @@ class Gateway(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    print('AQC demo gateway: http://127.0.0.1:8788/v1', flush=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--mode', choices=['diagnostic', 'inference'], default='diagnostic')
+    MODE = parser.parse_args().mode
+    print(f'AQC gateway ({MODE}): http://127.0.0.1:8788/v1', flush=True)
     HTTPServer(('127.0.0.1', 8788), Gateway).serve_forever()
