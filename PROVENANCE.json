@@ -76,10 +76,62 @@
       "path": "schemas/execution-package.schema.json",
       "blob": "9c492dfdf0b4393f63e75c5d8d1da63221c23b32c977bb34c58b2d5760239cb5",
       "destination": "schemas/execution-package.schema.json"
+    },
+    {
+      "path": "src/compiler/codegen/model-profiles.ts",
+      "blob": "b3c92a24a1e36a58501c5f2f5394615cd9c3815003e83108df36868bb2478406",
+      "destination": "src/compiler/codegen/model-profiles.ts"
+    },
+    {
+      "path": "src/compiler/codegen/render.ts",
+      "blob": "89e1a1f22cc005f8b43b242d9ab70ac7db1a12b1d45b1ee94bb4926753286cf4",
+      "destination": "src/compiler/codegen/render.ts"
+    },
+    {
+      "path": "src/compiler/optimization/passes.ts",
+      "blob": "3cefb8af0b332b8f52aca08856f7095cd2f22fec643cbcf3d59d99707a153138",
+      "destination": "src/compiler/optimization/passes.ts"
+    },
+    {
+      "path": "src/verification/kernel.ts",
+      "blob": "ac064cec9ecf0bf2086477c3080718eb15e7d27f469dab0dde911e49a4fd4b7b",
+      "destination": "src/verification/kernel.ts"
+    },
+    {
+      "path": "src/verification/validate.ts",
+      "blob": "580ef48e827a7d5bd52a7cd47fe80628c81ac2304d373ec2d5c387d7da2da9d6",
+      "destination": "src/verification/validate.ts"
+    },
+    {
+      "path": "tests/graph.test.ts",
+      "blob": "6370f6c35e9f41f0b5cc2a84250c26f4666b46648d1b1981fb83dc76094d0922",
+      "destination": "tests/graph.test.ts"
+    },
+    {
+      "path": "tests/schema.test.ts",
+      "blob": "03ce7d53d0776230fc515e1057210942b3c24b3fee56ed4d0e013121adf2389c",
+      "destination": "tests/schema.test.ts"
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "504ee17bf3fc80cbcbf1740e3c712b0f65139828472f28ec69fb97de088e03d2",
+      "destination": "package-lock.json",
+      "adaptation": "P01 package name; package scripts restricted to compiler build/test"
+    },
+    {
+      "path": "package.json",
+      "blob": "6ab2f4b3bb3f335a3975befc87d790549ffda389a8725e7f807102853b184136",
+      "destination": "package.json",
+      "adaptation": "P01 package name; package scripts restricted to compiler build/test"
+    },
+    {
+      "path": "tsconfig.json",
+      "blob": "33e40694b0ea6172991d7477d6c58131a915c9607214ce4b325d5bc56ae9847c",
+      "destination": "tsconfig.json"
     }
   ],
   "held": [],
-  "status": "Partial source recovery; not buildable or qualified; heuristic secret screening only",
+  "status": "Partial source recovery; build and tests not executed; heuristic secret screening only",
   "destination_repository": "pskeffington/semantic_compilation",
   "destination_layout": "repository root"
 }

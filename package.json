@@ -1,0 +1,20 @@
+{
+  "name": "semantic-compilation",
+  "version": "0.1.0",
+  "description": "Compiles natural-language queries into atomic, validated, model-specific execution packages (proposed workloads only).",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"dist/tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "js-tiktoken": "1.0.21",
+    "typescript": "6.0.3"
+  }
+}
